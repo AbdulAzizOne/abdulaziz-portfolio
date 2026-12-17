@@ -53,7 +53,7 @@ const jsonLd = [
       { label: "My role", value: "UX/UI Designer, end-to-end" },
       { label: "Platform", value: "iOS & Android app, Arabic-first with English, three themes" },
       { label: "Timeline", value: "Two phases · Oct – Dec 2026" },
-      { label: "Status", value: "Design delivered · Dec 2026", status: true },
+      { label: "Status", value: "Live on iOS & Android", status: true },
     ]}
     coverAlt="Three RADX App Store screens: Ask. RADX gets it done; Nothing happens without your OK; Booked, confirmed, reminded."
   />
@@ -75,10 +75,6 @@ const jsonLd = [
         <div>
           <h3>Context</h3>
           <p>A UX and UI redesign of RADX Smart Companion, the AI assistant that books and gets tasks done on the user’s behalf. Phase one took 5 weeks, from an audit of the existing app to an Arabic design system and a developer-ready prototype. Phase two rebuilt the home around the chat.</p>
-        </div>
-        <div>
-          <h3>What I did</h3>
-          <p>Audited the app (86 findings), analyzed 10 competitors, and built 40 screens around one flow: ask, approve, track, get the result. In phase two I designed the new home, onboarding, the Basic theme and the everyday features.</p>
         </div>
       </div>
     </div>
@@ -120,8 +116,8 @@ const jsonLd = [
           <figcaption>Basic, Light and Dark: the same home in three themes. The rest of the case study uses Basic.</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia project="radx" name="14-design-system-foundations" desktop={[1200, 646]} tablet={[704, 379]} mobile={[358, 193]} alt="The RADX approval screen in the Light and the Dark theme." />
-          <figcaption>The approval screen in Light and Dark: the same components, type and spacing, with only the colours changing between themes.</figcaption>
+          <StudyMedia project="radx" name="19-design-foundations" desktop={[1200, 406]} tablet={[704, 584]} mobile={[358, 778]} alt="RADX design foundations: colour tokens in the Basic, Light and Dark themes, the Arabic type scale, and core components such as buttons and status tags." />
+          <figcaption>Foundations: colour tokens in Basic, Light and Dark, the type scale in Noto Sans Arabic, and the core components.</figcaption>
         </figure>
         <div class="study-pair">
           <figure class="study-figure">
@@ -136,6 +132,13 @@ const jsonLd = [
         <figure class="study-figure">
           <StudyMedia project="radx" name="13-falcon-states" desktop={[1200, 360]} tablet={[704, 211]} mobile={[358, 288]} alt="The RADX falcon in six states, each with a coloured label: listening, thinking, executing, needs you, done and error." />
           <figcaption>The falcon’s six states: listening, thinking, executing, needs you, done and error, each with its own label and color. The face was redrawn to read clearly at small sizes.</figcaption>
+        </figure>
+        <figure class="study-figure study-figure--tight">
+          <div class="study-falcons">
+            <figure><img src="/assets/case-study/radx/11-falcon-before.webp" width="96" height="96" loading="lazy" decoding="async" alt="The original RADX falcon app icon."><figcaption>Before</figcaption></figure>
+            <figure><img src="/assets/case-study/radx/11-falcon-after.webp" width="96" height="96" loading="lazy" decoding="async" alt="The new Emirati falcon app icon."><figcaption>After</figcaption></figure>
+          </div>
+          <figcaption>App icon, before and after the new Emirati falcon by the character design team.</figcaption>
         </figure>
       </div>
     </div>
@@ -157,31 +160,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="study-section study-section--card" aria-labelledby="visuals-title">
-    <div class="container">
-      <StudyHead id="visuals-title" eyebrow="05 — App visuals" line1="Promo screens," line2="icon and a new falcon" accent={false} />
-      <div class="study-split study-split--store">
-        <figure class="study-figure study-figure--tight">
-          <StudyMedia project="radx" name="18-store-promo" desktop={[792, 372]} tablet={[704, 331]} mobile={[358, 169]} alt="The RADX promo screenshot set: five screens from ask to booked." />
-          <figcaption>Promo screenshot set — designed around the new home and chat header.</figcaption>
-        </figure>
-        <div class="study-split__col">
-          <figure class="study-figure study-figure--tight">
-            <StudyMedia project="radx" name="09-google-play-feature-graphic" desktop={[384, 212]} tablet={[340, 188]} mobile={[358, 187]} alt="The RADX feature graphic: Ask. RADX gets it done, with the falcon." />
-            <figcaption>Feature graphic.</figcaption>
-          </figure>
-          <figure class="study-figure study-figure--tight">
-            <div class="study-falcons">
-              <figure><img src="/assets/case-study/radx/11-falcon-before.webp" width="96" height="96" loading="lazy" decoding="async" alt="The original RADX falcon app icon."><figcaption>Before</figcaption></figure>
-              <figure><img src="/assets/case-study/radx/11-falcon-after.webp" width="96" height="96" loading="lazy" decoding="async" alt="The new Emirati falcon app icon."><figcaption>After</figcaption></figure>
-            </div>
-            <figcaption>App icon, before and after the new Emirati falcon by the character design team.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <StudyQuote
     quote="Abdulaziz redesigned the RADX app end to end. He quickly understood our vision and turned it into a clear Arabic-first experience that makes users trust an assistant acting on their behalf. He met every deadline and backed each decision with a reason, which made approvals fast."
     name="Mansour Marzouk"
@@ -191,11 +169,11 @@ const jsonLd = [
 
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
-      <StudyHead id="outcome-title" eyebrow="06 — Outcome" line1="Approved on time, phase by phase" />
+      <StudyHead id="outcome-title" eyebrow="05 — Outcome" line1="Approved on time, and now live" />
       <div class="study-outcome">
         <div>
           <h3>Outcome</h3>
-          <p class="study-outcome__lead">Every phase was approved on or before its deadline, and the dev team started building from the approved screens before the project ended.</p>
+          <p class="study-outcome__lead">Every phase was approved on or before its deadline, and the dev team started building from the approved screens before the project ended. I reviewed the TestFlight build against the designs and gave the team my feedback before release. RADX is now live on iOS and Android.</p>
         </div>
         <div>
           <h3>Credits</h3>
