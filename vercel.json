@@ -121,6 +121,16 @@
       "source": "/work/vbooking-turbo-suite",
       "destination": "/work/vbooking",
       "permanent": true
+    },
+    {
+      "source": "/work/radx-smart-companion",
+      "destination": "/work/radx",
+      "permanent": true
+    },
+    {
+      "source": "/ar/work/radx-smart-companion",
+      "destination": "/ar/work/radx",
+      "permanent": true
     }
   ]
 }

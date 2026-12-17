@@ -716,6 +716,18 @@ button { font: inherit; color: inherit; }
 
 /* Decisions */
 .study-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 576px)); gap: 48px; margin: 0; padding: 0; list-style: none; }
+/* Decisions in a row: number column + title + text (Figma: Case Study / Decision Item v2, RADX v9). */
+.study-decisions-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.study-decisions-row > li { display: flex; align-items: flex-start; gap: 24px; padding-block: 24px; border-top: 1px solid var(--border); }
+.study-decisions-row > li > div { display: flex; flex: 1 1 0; flex-direction: column; gap: 8px; min-width: 0; }
+.study-decisions-row__num { flex: none; width: 40px; font-family: var(--font-en-heading); font-weight: 500; font-size: 1.5rem; line-height: 1.33; letter-spacing: -0.01em; color: var(--gold-text); }
+.study-decisions-row h3 { font-family: var(--font-en-heading); font-weight: 500; font-size: 1.25rem; line-height: 1.4; color: var(--foreground); }
+.study-decisions-row p { font-size: 1rem; line-height: 1.75; color: var(--muted-foreground); }
+@media (max-width: 1023px) {
+  .study-decisions-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+:root:lang(ar) .study-decisions-row h3 { line-height: 1.5; }
+:root:lang(ar) .study-decisions-row p { line-height: 1.8; }
 
 /* Figures */
 .study-figure { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin: 0; }
@@ -1387,9 +1399,12 @@ button { font: inherit; color: inherit; }
   .study-hero__lead, .study-head__lead { max-width: none; }
 }
 
-/* RadX glance: 4 columns on tablet (Figma), single column on mobile */
+/* RadX glance: 4 columns on tablet, 2 on mobile (Figma v9) */
 @media (min-width: 768px) and (max-width: 1023px) {
   .study-glance__grid--tablet-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 767px) {
+  .study-glance__grid--tablet-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 
 /* Case-study image viewer (phones; built by main.js). Figma: Image viewer. */

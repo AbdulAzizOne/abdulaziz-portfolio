@@ -13,7 +13,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": "RADX Smart Companion — An Arabic assistant that gets things done for you",
-    "description": "Redesigned end to end in 5 weeks — an audit, 10 competitors and 40 screens built around one flow: ask, approve, track, get the result.",
+    "description": "Redesigned end to end in two phases: an audit, 10 competitors and one flow — ask, approve, track, get the result — then a home that starts the chat, a falcon with clear states and a third theme.",
     "url": "https://abdulazizabudhair.com/work/radx",
     "image": "https://abdulazizabudhair.com/assets/img/og-radx.jpg",
     "author": { "@type": "Person", "name": "Abdulaziz Abu Dhair", "url": "https://abdulazizabudhair.com/" },
@@ -34,7 +34,7 @@ const jsonLd = [
 ---
 <Layout
   title="RADX Smart Companion — Case Study · Abdulaziz Abu Dhair"
-  description="Redesigned end to end in 5 weeks — an audit of the old app, 10 competitors analyzed, and 40 screens built around one flow: ask, approve, track, get the result — on an Arabic-first design system in two themes."
+  description="Redesigned end to end in two phases: an audit of the old app, 10 competitors analyzed and one flow — ask, approve, track, get the result — on an Arabic-first design system, then a home that starts the chat, a falcon with clear states and a third theme."
   path="/work/radx"
   alternate="/ar/work/radx"
   ogType="article"
@@ -48,21 +48,21 @@ const jsonLd = [
     eyebrow="Case study · AI assistant · Mobile app"
     title="RADX Smart Companion"
     subtitle="An Arabic assistant that gets things done for you"
-    lead="Redesigned end to end in 5 weeks: an audit of the old app, 10 competitors analyzed, and 40 screens built around one flow — ask, approve, track, get the result — on an Arabic-first design system in two themes."
+    lead="Redesigned end to end in two phases. Phase one: an audit of the old app, 10 competitors analyzed, and one flow — ask, approve, track, get the result — on an Arabic-first design system. Phase two: a home that starts the chat, a falcon with clear states, and a third theme."
     facts={[
       { label: "My role", value: "UX/UI Designer, end-to-end" },
-      { label: "Platform", value: "iOS & Android app, Arabic UI, light & dark themes" },
-      { label: "Timeline", value: "5 weeks · Oct – Nov 2026" },
-      { label: "Status", value: "Live on the App Store & Google Play", status: true },
+      { label: "Platform", value: "iOS & Android app, Arabic-first with English, three themes" },
+      { label: "Timeline", value: "Two phases · Oct – Dec 2026" },
+      { label: "Status", value: "Design delivered · Dec 2026", status: true },
     ]}
     coverAlt="Three RADX App Store screens: Ask. RADX gets it done; Nothing happens without your OK; Booked, confirmed, reminded."
   />
 
   <StudyGlance label="Project scope & delivery" tabletRow items={[
-    { label: "Duration", value: "5 weeks", text: "From audit to developer-ready prototype" },
+    { label: "Duration", value: "5 weeks", text: "Phase one, from audit to developer-ready prototype" },
     { label: "Audit", value: "86", text: "Findings in the audit of the old app" },
     { label: "Competitors", value: "10", text: "Competitors analyzed" },
-    { label: "Screens", value: "40", text: "Screens built around one flow" },
+    { label: "Screens", value: "40", text: "Screens in phase one, built around one flow" },
   ]} />
 
   <section class="study-section study-overview" aria-labelledby="overview-title">
@@ -74,21 +74,32 @@ const jsonLd = [
       <div class="study-overview__body">
         <div>
           <h3>Context</h3>
-          <p>A UX and UI redesign of RADX Smart Companion, the AI assistant that books and gets tasks done on the user’s behalf. From an audit of the existing app to an Arabic design system and a developer-ready prototype, in 5 weeks.</p>
+          <p>A UX and UI redesign of RADX Smart Companion, the AI assistant that books and gets tasks done on the user’s behalf. Phase one took 5 weeks, from an audit of the existing app to an Arabic design system and a developer-ready prototype. Phase two rebuilt the home around the chat.</p>
         </div>
         <div>
           <h3>What I did</h3>
-          <p>Audited the app (86 findings), analyzed 10 competitors, and built 40 screens around one flow: ask, approve, track, get the result.</p>
+          <p>Audited the app (86 findings), analyzed 10 competitors, and built 40 screens around one flow: ask, approve, track, get the result. In phase two I designed the new home, onboarding, the Basic theme and the everyday features.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="study-section study-section--muted" aria-labelledby="decisions-title">
+    <div class="container">
+      <StudyHead id="decisions-title" eyebrow="01 — Design decisions" line1="The chat became" line2="the home" lead="Three decisions shaped the new home, so every task starts where it gets done." accent={false} />
+      <ol class="study-decisions-row">
+        <li><span class="study-decisions-row__num" aria-hidden="true">01</span><div><h3>Chat is the home screen</h3><p>Instead of a dashboard that leads to a chat, I merged the two into one screen. The assistant is the product, so users land where they act: one less step, and nothing to learn.</p></div></li>
+        <li><span class="study-decisions-row__num" aria-hidden="true">02</span><div><h3>One tap to start</h3><p>Starting a conversation takes a single tap from anywhere in the app, with voice input right beside it. An assistant only feels useful if asking it is faster than doing the task yourself.</p></div></li>
+        <li><span class="study-decisions-row__num" aria-hidden="true">03</span><div><h3>Familiar patterns over novelty</h3><p>I followed the conversation patterns people already know from the most popular chat and AI apps. Users bring those habits with them, so RADX feels easy on day one and the design effort went into trust: the approval step before any action.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="study-section study-section--card" aria-labelledby="flow-title">
     <div class="container">
-      <StudyHead id="flow-title" eyebrow="01 — The core flow" line1="Ask, approve, track," line2="get the result" lead="Users only trust an assistant that acts for them when they can see what it will do — and say yes before it does." accent={false} />
+      <StudyHead id="flow-title" eyebrow="02 — The core flow" line1="Ask, approve, track," line2="get the result" lead="Users only trust an assistant that acts for them when they can see what it will do — and say yes before it does." accent={false} />
       <figure class="study-figure">
-        <StudyMedia project="radx" name="02-core-flow" desktop={[1200, 674]} tablet={[704, 395]} mobile={[358, 211]} alt="The RADX booking flow in four Arabic screens, right to left: review the request, approve the action, track progress, receive confirmation." />
+        <StudyMedia project="radx" name="15-booking-flow" desktop={[1200, 674]} tablet={[704, 395]} mobile={[358, 211]} alt="The RADX booking flow in four Arabic screens, right to left: review the request, approve the action, track progress, receive confirmation." />
         <ol class="study-steps">
           <li><span>Step 1</span>Review request</li>
           <li><span>Step 2</span>Approve action</li>
@@ -97,28 +108,22 @@ const jsonLd = [
         </ol>
         <figcaption><span class="study-only-desktop">Booking flow, step by step — the interface is Arabic, so the steps read right to left.</span><span class="study-only-compact">Booking flow, step by step. The interface is Arabic, so the phones run right to left — step 1 is on the far right.</span></figcaption>
       </figure>
-      <div class="study-pair study-pair--after">
-        <figure class="study-figure">
-          <StudyMedia project="radx" name="03-approval" desktop={[588, 537]} tablet={[704, 643]} mobile={[358, 394]} alt="RADX asks for approval before booking, beside the hotel booking awaiting payment." />
-          <figcaption>Approval before anything is booked — and the hotel result.</figcaption>
-        </figure>
-        <figure class="study-figure">
-          <StudyMedia project="radx" name="04-voice" desktop={[588, 537]} tablet={[704, 643]} mobile={[358, 394]} alt="RADX voice input: the assistant listening, and the assistant speaking." />
-          <figcaption>Listening and voice input.</figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
   <section class="study-section study-section--muted" aria-labelledby="system-title">
     <div class="container">
-      <StudyHead id="system-title" eyebrow="02 — Design system" line1="An Arabic-first system," line2="in two themes" accent={false} />
-      <div class="study-split">
+      <StudyHead id="system-title" eyebrow="03 — Design system" line1="An Arabic-first system," line2="in three themes" accent={false} />
+      <div class="study-stack">
         <figure class="study-figure">
-          <StudyMedia project="radx" name="05-design-system-foundations" desktop={[588, 540]} tablet={[704, 647]} mobile={[358, 329]} alt="RADX design system foundations: the same Arabic chat components in the dark and the light theme." />
-          <figcaption>Design system foundations.</figcaption>
+          <StudyMedia project="radx" name="11-three-themes" desktop={[1200, 646]} tablet={[704, 379]} mobile={[358, 193]} alt="The new RADX home in three themes: Basic, Light and Dark." />
+          <figcaption>Basic, Light and Dark: the same home in three themes. The rest of the case study uses Basic.</figcaption>
         </figure>
-        <div class="study-split__col">
+        <figure class="study-figure">
+          <StudyMedia project="radx" name="14-design-system-foundations" desktop={[1200, 646]} tablet={[704, 379]} mobile={[358, 193]} alt="The RADX approval screen in the Light and the Dark theme." />
+          <figcaption>The approval screen in Light and Dark: the same components, type and spacing, with only the colours changing between themes.</figcaption>
+        </figure>
+        <div class="study-pair">
           <figure class="study-figure">
             <StudyMedia project="radx" name="06-app-map" desktop={[588, 340]} tablet={[704, 407]} mobile={[358, 205]} alt="RADX app map." />
             <figcaption>App map.</figcaption>
@@ -128,33 +133,49 @@ const jsonLd = [
             <figcaption>Journey — booking.</figcaption>
           </figure>
         </div>
+        <figure class="study-figure">
+          <StudyMedia project="radx" name="13-falcon-states" desktop={[1200, 360]} tablet={[704, 211]} mobile={[358, 288]} alt="The RADX falcon in six states, each with a coloured label: listening, thinking, executing, needs you, done and error." />
+          <figcaption>The falcon’s six states: listening, thinking, executing, needs you, done and error, each with its own label and color. The face was redrawn to read clearly at small sizes.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="study-section study-section--card" aria-labelledby="store-title">
+  <section class="study-section study-section--muted" aria-labelledby="phase-two-title">
     <div class="container">
-      <div class="study-head">
-        <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>03 — Store presence</p>
-        <h2 class="study-head__title" id="store-title">Live on the App Store<br>and Google Play</h2>
-        <div class="study-store-links">
-          <a class="btn btn--outline btn--lg" href="https://apps.apple.com/il/app/radx-smart-companion/id6762611427" target="_blank" rel="noopener">App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
-          <a class="btn btn--outline btn--lg" href="https://play.google.com/store/apps/details?id=ae.radx.agent" target="_blank" rel="noopener">Google Play <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
-        </div>
+      <StudyHead id="phase-two-title" eyebrow="04 — Phase two" line1="Small features that" line2="keep people coming back" lead="In phase two I designed the features people use every day: pinned chats, a memory you can review with linked accounts, automations, follow-up messages, the phone calendar, a shopping cart and a forced-update screen. Sign-in settled on Apple, Google and email, with the number verified on WhatsApp." accent={false} />
+      <div class="study-pair">
+        <figure class="study-figure">
+          <StudyMedia project="radx" name="16-pin-memory" desktop={[588, 537]} tablet={[704, 643]} mobile={[358, 394]} alt="RADX chat history with pinned chats, beside the memory screen listing what RADX remembers." />
+          <figcaption>Pin up to three chats, and see what RADX remembers about you — and correct it.</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia project="radx" name="17-automations-whatsapp" desktop={[588, 537]} tablet={[704, 643]} mobile={[358, 394]} alt="RADX automations list, beside the screen that verifies a WhatsApp number." />
+          <figcaption>Automations that run on their own, and a WhatsApp number verified after sign-up.</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="study-section study-section--card" aria-labelledby="visuals-title">
+    <div class="container">
+      <StudyHead id="visuals-title" eyebrow="05 — App visuals" line1="Promo screens," line2="icon and a new falcon" accent={false} />
       <div class="study-split study-split--store">
         <figure class="study-figure study-figure--tight">
-          <StudyMedia project="radx" name="08-app-store-set" desktop={[792, 372]} tablet={[704, 331]} mobile={[358, 169]} alt="The RADX App Store screenshot set: five screens from ask to booked." />
-          <figcaption>App Store screenshot set.</figcaption>
+          <StudyMedia project="radx" name="18-store-promo" desktop={[792, 372]} tablet={[704, 331]} mobile={[358, 169]} alt="The RADX promo screenshot set: five screens from ask to booked." />
+          <figcaption>Promo screenshot set — designed around the new home and chat header.</figcaption>
         </figure>
         <div class="study-split__col">
           <figure class="study-figure study-figure--tight">
-            <StudyMedia project="radx" name="09-google-play-feature-graphic" desktop={[384, 212]} tablet={[340, 188]} mobile={[358, 187]} alt="The RADX Google Play feature graphic: Ask. RADX gets it done, with the falcon." />
-            <figcaption>Google Play feature graphic.</figcaption>
+            <StudyMedia project="radx" name="09-google-play-feature-graphic" desktop={[384, 212]} tablet={[340, 188]} mobile={[358, 187]} alt="The RADX feature graphic: Ask. RADX gets it done, with the falcon." />
+            <figcaption>Feature graphic.</figcaption>
           </figure>
           <figure class="study-figure study-figure--tight">
-            <StudyMedia project="radx" name="10-app-icon" desktop={[384, 123]} tablet={[340, 109]} mobile={[358, 115]} alt="The RADX app icon with the Emirati falcon." />
-            <figcaption>App icon.</figcaption>
+            <div class="study-falcons">
+              <figure><img src="/assets/case-study/radx/11-falcon-before.webp" width="96" height="96" loading="lazy" decoding="async" alt="The original RADX falcon app icon."><figcaption>Before</figcaption></figure>
+              <figure><img src="/assets/case-study/radx/11-falcon-after.webp" width="96" height="96" loading="lazy" decoding="async" alt="The new Emirati falcon app icon."><figcaption>After</figcaption></figure>
+            </div>
+            <figcaption>App icon, before and after the new Emirati falcon by the character design team.</figcaption>
           </figure>
         </div>
       </div>
@@ -170,27 +191,15 @@ const jsonLd = [
 
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
-      <StudyHead id="outcome-title" eyebrow="04 — Outcome" line1="Approved on time — and now live" />
-      <div class="study-outcome study-outcome--rows">
+      <StudyHead id="outcome-title" eyebrow="06 — Outcome" line1="Approved on time, phase by phase" />
+      <div class="study-outcome">
         <div>
           <h3>Outcome</h3>
-          <p class="study-outcome__lead">Every phase was approved on or before its deadline, and the dev team started building from the approved screens before the project ended. I reviewed the TestFlight build against the designs and gave the team my feedback before release. RADX is now live on the App Store and Google Play.</p>
+          <p class="study-outcome__lead">Every phase was approved on or before its deadline, and the dev team started building from the approved screens before the project ended.</p>
         </div>
         <div>
           <h3>Credits</h3>
-          <p>Falcon concept &amp; illustration: a design team chosen by RADX’s founder. Original falcon animation: the RADX dev team. Emirati falcon: the character design team — its Rive animation is still in progress.</p>
-        </div>
-        <div>
-          <h3>After delivery · Sign-in</h3>
-          <p>After delivery, the client made WhatsApp a required part of sign-in. The login flow is updated to match.</p>
-        </div>
-        <div>
-          <h3>After delivery · Character</h3>
-          <p>After delivery, the client asked for a falcon that expresses UAE identity more. The character design team drew a new Emirati falcon, and it shipped with the launch. The seven states and the interface stayed the same; the new falcon’s Rive animation is still in progress.</p>
-          <div class="study-falcons">
-            <figure><img src="/assets/case-study/radx/11-falcon-before.webp" width="96" height="96" loading="lazy" decoding="async" alt="The original RADX falcon app icon."><figcaption>Before</figcaption></figure>
-            <figure><img src="/assets/case-study/radx/11-falcon-after.webp" width="96" height="96" loading="lazy" decoding="async" alt="The new Emirati falcon app icon, live."><figcaption>After · live</figcaption></figure>
-          </div>
+          <p>Falcon concept &amp; illustration: a design team chosen by RADX’s founder. Original falcon animation: the RADX dev team. Emirati falcon: the character design team.</p>
         </div>
       </div>
     </div>
