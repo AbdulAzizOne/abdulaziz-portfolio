@@ -1,0 +1,11 @@
+---
+/* Case studies that are not live yet. Built on Vercel previews and local
+   builds only (see showDrafts); the production build has no such page. */
+import RadxBusiness from "../../components/study/RadxBusiness.astro";
+import { showDrafts } from "../../data/projects";
+
+export function getStaticPaths() {
+  return showDrafts ? [{ params: { draft: "radx-business" } }] : [];
+}
+---
+<RadxBusiness lang="en" />

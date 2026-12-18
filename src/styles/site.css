@@ -891,6 +891,56 @@ button { font: inherit; color: inherit; }
   .study-next__subtitle { font-size: 1.125rem; }
 }
 
+/* RADX Business (Figma 07 · RADX Business v5): findings, steps, pivotal
+   moment, roles and method cards. */
+.rb-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; margin: 0; padding: 0; list-style: none; }
+.rb-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--muted); }
+.study-section--muted .rb-card { background: var(--background); }
+.rb-card__title { font-family: var(--font-en-heading); font-weight: 500; font-size: 1.25rem; line-height: 1.4; color: var(--foreground); }
+.rb-card__text { font-size: 0.875rem; line-height: 1.6; color: var(--muted-foreground); }
+.rb-card__fix { align-self: stretch; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.875rem; font-weight: 500; line-height: 1.6; color: var(--foreground); }
+.rb-tag { padding: 3px 10px; border-radius: 999px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: normal; }
+.rb-tag--red { background: #fbe4e2; color: #9b2c22; }
+.rb-tag--gold { background: var(--highlight-subtle); color: var(--gold-text); }
+.rb-card--kept { border-color: transparent; background: var(--section-dark); color: var(--section-dark-foreground); }
+.rb-card--kept .rb-card__title { color: var(--section-dark-foreground); }
+.rb-kept__label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: normal; color: var(--highlight); }
+.rb-kept__list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.6; }
+.rb-kept__list li { display: flex; gap: 8px; }
+.rb-kept__list li::before { content: "•"; }
+.rb-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; margin: 8px 0 0; padding: 0; list-style: none; }
+.rb-steps li { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-en-heading); font-weight: 500; font-size: 1.125rem; line-height: 1.4; color: var(--foreground); }
+.rb-steps span { font-family: var(--font-en-body, inherit); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: normal; color: var(--gold-text); }
+.rb-after { margin-top: 56px; }
+.rb-pivot { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; margin-top: 56px; padding: 40px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.rb-pivot__label { margin-bottom: 12px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); }
+.rb-pivot__title { font-family: var(--font-en-heading); font-weight: 700; font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.025em; color: var(--foreground); }
+.rb-pivot__text { font-size: 1.25rem; line-height: 1.4; color: var(--muted-foreground); }
+.rb-decisions > li { border-top: 0; padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--muted); }
+.rb-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.rb-roles__title { font-family: var(--font-en-heading); font-weight: 500; font-size: 1.25rem; line-height: 1.4; color: var(--foreground); }
+.rb-methods { display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.rb-methods .rb-card { padding: 32px; background: var(--background); }
+.rb-methods__num { font-family: var(--font-en-heading); font-weight: 500; font-size: 1.875rem; line-height: 1.2; color: var(--gold-text); }
+@media (max-width: 1023px) {
+  .rb-findings, .rb-roles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .rb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .rb-pivot { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px; margin-top: 40px; }
+  .rb-after { margin-top: 40px; }
+  .rb-decisions > li { padding: 20px; }
+}
+@media (max-width: 767px) {
+  .rb-steps { grid-template-columns: minmax(0, 1fr); }
+  .rb-pivot__title { font-size: 1.5rem; }
+  .rb-pivot__text { font-size: 1.125rem; }
+  .rb-card { padding: 20px; }
+}
+:root:lang(ar) .rb-card__title, :root:lang(ar) .rb-roles__title, :root:lang(ar) .rb-steps li, :root:lang(ar) .rb-pivot__title, :root:lang(ar) .rb-methods__num { letter-spacing: 0; }
+:root:lang(ar) .rb-tag, :root:lang(ar) .rb-kept__label, :root:lang(ar) .rb-steps span, :root:lang(ar) .rb-pivot__label { letter-spacing: 0; }
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] .rb-tag--red { background: #3a1a17; color: #f4b4ab; }
+}
+
 /* ---------- Selected work (Figma: Homepage — Final v3, alternating rows) ---------- */
 .work { padding-block: 48px 96px; }
 .work__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }

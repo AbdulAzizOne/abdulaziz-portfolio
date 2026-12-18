@@ -25,6 +25,12 @@ export interface Project {
   decision: string;
   role: string;
   outcome: string;
+  /** Kept off production until it launches; shown on previews and local builds. */
+  draft?: boolean;
+  /** The cover has its own Arabic version (Figma Direction=RTL): /assets/covers/<id>-<bp>[-dark]-rtl.webp. */
+  coverRtl?: boolean;
+  /** Alt text for the cover when there is no card image. */
+  coverAlt?: string;
   /** "wide": one screenshot; "tablets": three portrait screens side by side. */
   layout: "wide" | "tablets";
   images: ProjectImage[];
@@ -49,8 +55,14 @@ export interface Project {
 export const caseHref = (project: Project, lang: "en" | "ar" = "en") =>
   lang === "ar" && project.ar?.page ? `/ar/work/${project.page}` : `/work/${project.page}`;
 
-/** Home-page case studies, in display order (numbered 01, 02, … from this order). */
-export const projects: Project[] = [
+/** RADX Business stays off the live site until Aziz says it launched. Vercel
+    previews and local builds show it; the production build leaves it out,
+    unless RADX_BUSINESS_LIVE=1 is set (flip that, or drop the flag, at launch). */
+export const showDrafts =
+  process.env.RADX_BUSINESS_LIVE === "1" || process.env.VERCEL_ENV !== "production";
+
+/** Every case study, in home-page order, drafts included. */
+const allProjects: Project[] = [
   {
     id: "radx",
     page: "radx",
@@ -143,6 +155,82 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: "radx-business",
+    page: "radx-business",
+    // Not on the live site until RADX Business launches (see showRadxBusiness).
+    draft: true,
+    homeLayout: "card",
+    tileBg: "var(--project-radx)",
+    eyebrow: "AI Visibility · Web Platform",
+    title: "RADX Business",
+    subtitle: "One verified profile so AI recommends your business",
+    summary: "A responsive web platform designed solo in 7 weeks: a free AI readiness check, one verified business profile, and portals for business owners, partners and the RADX team.",
+    decision: "Businesses check for free how AI sees them, then publish one verified profile. I designed it solo, Arabic first, with English and mobile.",
+    role: "UX/UI Designer, end-to-end",
+    outcome: "In development",
+    layout: "wide",
+    coverRtl: true,
+    coverAlt: "RADX Business: the AI readiness report and the business inbox, two light windows side by side.",
+    ar: {
+      page: true,
+      eyebrow: "الظهور في الذكاء الاصطناعي · منصة ويب",
+      subtitle: "ملف واحد موثّق يجعل الذكاء الاصطناعي يرشّح نشاطك",
+      summary: "منصة ويب متجاوبة صمّمتها وحدي خلال 7 أسابيع: فحص مجاني لجاهزية النشاط للذكاء الاصطناعي، وملف تجاري واحد موثّق، وبوابات لأصحاب الأنشطة والشركاء وفريق RADX.",
+      decision: "يفحص صاحب النشاط مجاناً كيف يراه الذكاء الاصطناعي، ثم ينشر ملفاً واحداً موثّقاً. صمّمتها وحدي، عربية أولاً مع نسخة إنجليزية وموبايل.",
+      role: "مصمم UX/UI، من البداية للنهاية",
+      outcome: "قيد التطوير",
+      alts: [],
+      cardAlts: ["RADX Business: تقرير الجاهزية للذكاء الاصطناعي وصندوق رسائل النشاط، نافذتان فاتحتان جنباً إلى جنب."]
+    },
+    images: [],
+    cardImages: []
+  },
+  {
+    id: "alard",
+    page: "alard",
+    homeLayout: "card",
+    tileBg: "var(--project-alard)",
+    eyebrow: "E-commerce · Conversion Redesign",
+    title: "AL'ARD",
+    subtitle: "Making a beautiful story easy to buy",
+    summary: "A conversion-focused redesign of AL'ARD's US online store for Palestinian olive oil and heritage goods — calmer homepage, every category one click away, and a product page rebuilt around the fold.",
+    decision: "Every category is one click away: one clear menu, grouped by need, size and type, replaced digging through nested pages.",
+    role: "UX/UI Designer, end-to-end",
+    outcome: "Redesign now live",
+    layout: "wide",
+    ar: {
+      page: true,
+      eyebrow: "تجارة إلكترونية · إعادة تصميم لرفع المبيعات",
+      subtitle: "قصة جميلة يسهل الشراء منها",
+      summary: "إعادة تصميم تركّز على المبيعات لمتجر AL'ARD الأمريكي لبيع زيت الزيتون والمنتجات التراثية الفلسطينية — صفحة رئيسية أهدأ، وكل فئة على بُعد نقرة واحدة، وصفحة منتج أُعيد بناؤها حول ما يراه الزائر أولًا.",
+      decision: "كل فئة على بُعد نقرة: قائمة واحدة واضحة مقسّمة حسب الاستخدام والحجم والنوع، بدلاً من البحث بين صفحات متداخلة.",
+      role: "مصمم UX/UI، من البداية للنهاية",
+      outcome: "التصميم الجديد منشور الآن",
+      alts: ["الصفحة الرئيسية لمتجر الأرض بعد إعادة التصميم، لزيت الزيتون والمنتجات التراثية الفلسطينية."],
+      cardAlts: ["الصفحة الرئيسية لمتجر الأرض بعد إعادة التصميم."]
+    },
+    images: [
+      {
+        src: "/assets/img/alard-card-1368.webp",
+        srcset: "/assets/img/alard-card-1368.webp 1368w, /assets/img/alard-card-2736.webp 2736w",
+        sizes: "(min-width: 1448px) 790px, (min-width: 961px) 55vw, 94vw",
+        width: 2736,
+        height: 1630,
+        alt: "The redesigned AL'ARD homepage for Palestinian olive oil and heritage goods."
+      }
+    ],
+    cardImages: [
+      {
+        src: "/assets/img/alard-card-1368.webp",
+        srcset: "/assets/img/alard-card-1368.webp 1368w, /assets/img/alard-card-2736.webp 2736w",
+        sizes: "510px",
+        width: 2736,
+        height: 1630,
+        alt: "The redesigned AL'ARD homepage for Palestinian olive oil and heritage goods."
+      }
+    ]
+  },
+  {
     id: "zenraise",
     page: "zenraise",
     homeLayout: "card",
@@ -153,7 +241,7 @@ export const projects: Project[] = [
     summary: "A tablet app designed to get staff ready to collect in under a minute — every donation tied to its event, recurring giving front and center, and returning donors recognized by phone number.",
     decision: "Returning donors are recognized by their phone number, so giving again takes seconds and every donation stays tied to its event.",
     role: "UX/UI Designer, end-to-end",
-    outcome: "Live on the App Store, in use at real events",
+    outcome: "Live on the App Store and Google Play, in use at real events",
     layout: "tablets",
     ar: {
       page: true,
@@ -162,7 +250,7 @@ export const projects: Project[] = [
       summary: "تطبيق تابلت صُمم لتجهيز الموظفين لجمع التبرعات في أقل من دقيقة — كل تبرع مرتبط بفعاليته، والتبرع المتكرر في الواجهة، والمتبرع العائد يُعرف من رقم هاتفه.",
       decision: "يُعرف المتبرعون العائدون من رقم هاتفهم، فيصبح التبرع مرة أخرى مسألة ثوانٍ، ويبقى كل تبرع مرتبطاً بفعاليته.",
       role: "مصمم UX/UI، من البداية للنهاية",
-      outcome: "منشور على App Store ويُستخدم في فعاليات حقيقية",
+      outcome: "متاح على App Store وGoogle Play ويُستخدم في فعاليات حقيقية",
       alts: [
         "شاشة البدء في ZenRaise: اختيار الفعالية، وربط قارئ البطاقات، وبدء جمع التبرعات.",
         "شاشة التبرع: اختيار البرنامج، وتحديد تبرع شهري أو سنوي أو لمرة واحدة، وإدخال رقم الهاتف.",
@@ -228,51 +316,6 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: "alard",
-    page: "alard",
-    homeLayout: "card",
-    tileBg: "var(--project-alard)",
-    eyebrow: "E-commerce · Conversion Redesign",
-    title: "AL'ARD",
-    subtitle: "Making a beautiful story easy to buy",
-    summary: "A conversion-focused redesign of AL'ARD's US online store for Palestinian olive oil and heritage goods — calmer homepage, every category one click away, and a product page rebuilt around the fold.",
-    decision: "Every category is one click away: one clear menu, grouped by need, size and type, replaced digging through nested pages.",
-    role: "UX/UI Designer, end-to-end",
-    outcome: "Redesign now live",
-    layout: "wide",
-    ar: {
-      page: true,
-      eyebrow: "تجارة إلكترونية · إعادة تصميم لرفع المبيعات",
-      subtitle: "قصة جميلة يسهل الشراء منها",
-      summary: "إعادة تصميم تركّز على المبيعات لمتجر AL'ARD الأمريكي لبيع زيت الزيتون والمنتجات التراثية الفلسطينية — صفحة رئيسية أهدأ، وكل فئة على بُعد نقرة واحدة، وصفحة منتج أُعيد بناؤها حول ما يراه الزائر أولًا.",
-      decision: "كل فئة على بُعد نقرة: قائمة واحدة واضحة مقسّمة حسب الاستخدام والحجم والنوع، بدلاً من البحث بين صفحات متداخلة.",
-      role: "مصمم UX/UI، من البداية للنهاية",
-      outcome: "التصميم الجديد منشور الآن",
-      alts: ["الصفحة الرئيسية لمتجر الأرض بعد إعادة التصميم، لزيت الزيتون والمنتجات التراثية الفلسطينية."],
-      cardAlts: ["الصفحة الرئيسية لمتجر الأرض بعد إعادة التصميم."]
-    },
-    images: [
-      {
-        src: "/assets/img/alard-card-1368.webp",
-        srcset: "/assets/img/alard-card-1368.webp 1368w, /assets/img/alard-card-2736.webp 2736w",
-        sizes: "(min-width: 1448px) 790px, (min-width: 961px) 55vw, 94vw",
-        width: 2736,
-        height: 1630,
-        alt: "The redesigned AL'ARD homepage for Palestinian olive oil and heritage goods."
-      }
-    ],
-    cardImages: [
-      {
-        src: "/assets/img/alard-card-1368.webp",
-        srcset: "/assets/img/alard-card-1368.webp 1368w, /assets/img/alard-card-2736.webp 2736w",
-        sizes: "510px",
-        width: 2736,
-        height: 1630,
-        alt: "The redesigned AL'ARD homepage for Palestinian olive oil and heritage goods."
-      }
-    ]
-  },
-  {
     id: "vbooking",
     page: "vbooking",
     homeLayout: "card",
@@ -283,7 +326,7 @@ export const projects: Project[] = [
     summary: "A traveler community with AI trip planning and real travel experts, and a workspace for agents that unifies booking, a CRM pipeline and the Ask Genie AI assistant.",
     decision: "One system with two sides: travelers plan with AI and real experts, while agents book, track and follow up in a single workspace.",
     role: "UX/UI Designer, end-to-end",
-    outcome: "Both sides live in beta",
+    outcome: "Both sides in development",
     layout: "wide",
     ar: {
       page: true,
@@ -292,7 +335,7 @@ export const projects: Project[] = [
       summary: "مجتمع للمسافرين فيه تخطيط للرحلات بالذكاء الاصطناعي وخبراء سفر حقيقيون، ومساحة عمل للوكلاء تجمع الحجز ومسار المبيعات (CRM) ومساعد Ask Genie الذكي.",
       decision: "نظام واحد بجانبين: يخطط المسافرون رحلاتهم بالذكاء الاصطناعي ومع خبراء حقيقيين، بينما يحجز الوكلاء ويتابعون عملاءهم في مساحة عمل واحدة.",
       role: "مصمم UX/UI، من البداية للنهاية",
-      outcome: "الوجهان يعملان بنسخة تجريبية",
+      outcome: "الجانبان قيد التطوير",
       alts: ["صفحة رحلة في مجتمع VBooking لمغامرة مدتها 7 أيام في طوكيو ومدن اليابان، مع معرض صور والسعر وأزرار الحجز."],
       cardAlts: ["لوحة إدارة حجوزات الوكلاء في VBooking.", "صفحة رحلة في مجتمع VBooking للمسافرين."]
     },
@@ -326,3 +369,6 @@ export const projects: Project[] = [
     ]
   }
 ];
+
+/** Home-page case studies, in display order (numbered 01, 02, … from this order). */
+export const projects: Project[] = allProjects.filter((p) => showDrafts || !p.draft);

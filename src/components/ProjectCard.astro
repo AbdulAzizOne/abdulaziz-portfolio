@@ -14,7 +14,7 @@ const t = ui[lang];
 // Arabic text where it exists.
 const tr = lang === "ar" ? project.ar : undefined;
 const text = { ...project, ...tr };
-const alt = tr?.cardAlts?.[0] ?? project.cardImages[0]?.alt ?? project.title;
+const alt = tr?.cardAlts?.[0] ?? project.cardImages[0]?.alt ?? project.coverAlt ?? project.title;
 const href = caseHref(project, lang);
 // Arabic card pointing at the English case study: say so, and mark the link.
 const toEnglish = lang === "ar" && !project.ar?.page;
@@ -23,7 +23,8 @@ const mediaFirst = index % 2 === 0;
 // Figma "Cover / <Project>": one flattened image per breakpoint and theme,
 // exported at 2x (desktop, tablet) or 3x (mobile) and shown at its 1x size.
 // Never cropped or redrawn: CSS only lets it shrink proportionally.
-const cover = (bp: string, dark = false) => `/assets/covers/${project.id}-${bp}${dark ? "-dark" : ""}.webp`;
+const rtl = lang === "ar" && project.coverRtl ? "-rtl" : "";
+const cover = (bp: string, dark = false) => `/assets/covers/${project.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
 const dark = "(prefers-color-scheme: dark)";
 ---
 <li class:list={["work-card", { "work-card--media-first": mediaFirst }]} id={project.id}>
