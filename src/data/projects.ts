@@ -114,6 +114,7 @@ const allProjects: Project[] = [
   {
     id: "crpton",
     page: "crpton",
+    coverName: "crpton-v2",
     homeLayout: "card",
     tileBg: "var(--project-crpton)",
     eyebrow: "Healthcare · Practice Management",
