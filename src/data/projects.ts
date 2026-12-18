@@ -29,6 +29,8 @@ export interface Project {
   draft?: boolean;
   /** The cover has its own Arabic version (Figma Direction=RTL): /assets/covers/<id>-<bp>[-dark]-rtl.webp. */
   coverRtl?: boolean;
+  /** Cover file name when it differs from id (a new name busts the 30-day image cache). */
+  coverName?: string;
   /** Alt text for the cover when there is no card image. */
   coverAlt?: string;
   /** "wide": one screenshot; "tablets": three portrait screens side by side. */
@@ -170,6 +172,7 @@ const allProjects: Project[] = [
     outcome: "In development",
     layout: "wide",
     coverRtl: true,
+    coverName: "radx-business-v2",
     coverAlt: "RADX Business: the AI readiness report and the business inbox, two light windows side by side.",
     ar: {
       page: true,

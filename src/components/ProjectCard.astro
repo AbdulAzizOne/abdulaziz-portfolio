@@ -24,7 +24,7 @@ const mediaFirst = index % 2 === 0;
 // exported at 2x (desktop, tablet) or 3x (mobile) and shown at its 1x size.
 // Never cropped or redrawn: CSS only lets it shrink proportionally.
 const rtl = lang === "ar" && project.coverRtl ? "-rtl" : "";
-const cover = (bp: string, dark = false) => `/assets/covers/${project.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
+const cover = (bp: string, dark = false) => `/assets/covers/${project.coverName ?? project.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
 const dark = "(prefers-color-scheme: dark)";
 ---
 <li class:list={["work-card", { "work-card--media-first": mediaFirst }]} id={project.id}>

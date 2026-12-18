@@ -1,5 +1,5 @@
 ---
-/* RADX Business case study (Figma: ✅ Ready for dev › 07 · RADX Business, v5).
+/* RADX Business case study (Figma: ✅ Ready for dev › 07 · RADX Business, v6; images from the PNG media sets in 🖼️ Project Assets).
    One template for both languages; the copy for each is below. Not on the
    live site until it launches: only src/pages/[ar/]work/[draft].astro use it. */
 import Layout from "../../layouts/Layout.astro";
@@ -19,17 +19,17 @@ type Size = [number, number];
 /** 1x sizes per breakpoint [desktop, tablet, mobile] (Figma frames 1440 / 768 / 390). */
 const sizes: Record<string, [Size, Size, Size]> = {
   "01-hero": [[1200, 760], [704, 446], [358, 227]],
-  "02-core-flow": [[1200, 848], [704, 497], [358, 253]],
+  "02-getting-started": [[1200, 848], [704, 497], [358, 253]],
   "03-readiness-report": [[588, 420], [704, 503], [358, 256]],
   "04-business-profile": [[588, 420], [704, 503], [358, 256]],
-  "05-inbox": [[588, 420], [704, 503], [358, 256]],
+  "05-inbox-assistant": [[588, 420], [704, 503], [358, 256]],
   "06-orders-bookings": [[588, 420], [704, 503], [358, 256]],
-  "07-business-portal": [[588, 420], [704, 503], [358, 256]],
-  "08-admin-console": [[588, 420], [704, 503], [358, 256]],
-  "09-partners-portal": [[588, 420], [704, 503], [358, 256]],
-  "10-portal-dark": [[588, 420], [704, 503], [358, 256]],
-  "11-landing-pages": [[1200, 1108], [704, 650], [358, 593]],
-  "12-foundations": [[588, 653], [704, 782], [358, 398]],
+  "07-dashboard-live": [[588, 420], [704, 503], [358, 256]],
+  "08-needs-attention": [[588, 420], [704, 503], [358, 256]],
+  "09-partner-earnings": [[588, 420], [704, 503], [358, 256]],
+  "10-dashboard-live-dark": [[588, 420], [704, 503], [358, 256]],
+  "11-landing-first-screens": [[1200, 1108], [704, 650], [358, 593]],
+  "12-design-foundations": [[588, 653], [704, 782], [358, 398]],
 };
 
 const en = {
@@ -277,7 +277,7 @@ const path = ar ? "/ar/work/radx-business" : "/work/radx-business";
 const alternate = ar ? "/work/radx-business" : "/ar/work/radx-business";
 const m = (name: string) => {
   const [desktop, tablet, mobile] = sizes[name];
-  return { project: "radx-business", name, desktop, tablet, mobile, rtl: ar };
+  return { project: "radx-business/v6", name, desktop, tablet, mobile, rtl: ar };
 };
 ---
 <Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" study noindex>
@@ -326,7 +326,7 @@ const m = (name: string) => {
     <div class="container">
       <StudyHead id="flow-title" eyebrow={c.flow.eyebrow} line1={c.flow.line1} line2={c.flow.line2} lead={c.flow.lead} accent={false} />
       <figure class="study-figure">
-        <StudyMedia {...m("02-core-flow")} alt={c.flowAlt} />
+        <StudyMedia {...m("02-getting-started")} alt={c.flowAlt} />
         <ol class="rb-steps">
           {c.steps.map((s, i) => <li><span>{c.stepLabel} {i + 1}</span>{s}</li>)}
         </ol>
@@ -362,7 +362,7 @@ const m = (name: string) => {
       </ol>
       <div class="study-pair rb-after">
         <figure class="study-figure">
-          <StudyMedia {...m("05-inbox")} alt={c.inboxAlt} />
+          <StudyMedia {...m("05-inbox-assistant")} alt={c.inboxAlt} />
           <figcaption>{c.inboxCaption}</figcaption>
         </figure>
         <figure class="study-figure">
@@ -381,21 +381,21 @@ const m = (name: string) => {
           <li class="fact fact--md"><span class="fact__label">{role}</span><h3 class="rb-roles__title">{title}</h3><p class="fact__text">{text}</p></li>
         ))}
       </ul>
-      <div class="study-pair study-pair--rows rb-after">
+      <div class="study-pair study-pair--rows rb-after rb-portals">
         <figure class="study-figure">
-          <StudyMedia {...m("07-business-portal")} alt={c.businessAlt} />
+          <StudyMedia {...m("07-dashboard-live")} alt={c.businessAlt} />
           <figcaption>{c.businessCaption}</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia {...m("09-partners-portal")} alt={c.partnersAlt} />
-          <figcaption>{c.partnersCaption}</figcaption>
-        </figure>
-        <figure class="study-figure">
-          <StudyMedia {...m("08-admin-console")} alt={c.adminAlt} />
+          <StudyMedia {...m("08-needs-attention")} alt={c.adminAlt} />
           <figcaption>{c.adminCaption}</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia {...m("10-portal-dark")} alt={c.darkAlt} />
+          <StudyMedia {...m("09-partner-earnings")} alt={c.partnersAlt} />
+          <figcaption>{c.partnersCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("10-dashboard-live-dark")} alt={c.darkAlt} />
           <figcaption>{c.darkCaption}</figcaption>
         </figure>
       </div>
@@ -406,7 +406,7 @@ const m = (name: string) => {
     <div class="container">
       <StudyHead id="landing-title" eyebrow={c.landingHead.eyebrow} line1={c.landingHead.line1} line2={c.landingHead.line2} lead={c.landingHead.lead} accent={false} />
       <figure class="study-figure">
-        <StudyMedia {...m("11-landing-pages")} alt={c.landingAlt} />
+        <StudyMedia {...m("11-landing-first-screens")} alt={c.landingAlt} />
         <figcaption>{c.landingCaption}</figcaption>
       </figure>
     </div>
@@ -417,7 +417,7 @@ const m = (name: string) => {
       <StudyHead id="how-title" eyebrow={c.howHead.eyebrow} line1={c.howHead.line1} line2={c.howHead.line2} lead={c.howHead.lead} accent={false} />
       <div class="study-split">
         <figure class="study-figure">
-          <StudyMedia {...m("12-foundations")} alt={c.foundationsAlt} />
+          <StudyMedia {...m("12-design-foundations")} alt={c.foundationsAlt} />
           <figcaption>{c.foundationsCaption}</figcaption>
         </figure>
         <ol class="rb-methods">
