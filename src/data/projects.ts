@@ -173,7 +173,7 @@ const allProjects: Project[] = [
     outcome: "In development",
     layout: "wide",
     coverRtl: true,
-    coverName: "radx-business-v2",
+    coverName: "radx-business-v3",
     coverAlt: "RADX Business: the AI readiness report and the business inbox, two light windows side by side.",
     ar: {
       page: true,
