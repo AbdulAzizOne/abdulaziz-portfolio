@@ -1,7 +1,8 @@
 ---
 import { type Lang, ui } from "../../i18n/ui";
 
-interface Fact { label: string; value: string; status?: boolean }
+/** `lines`: extra lines under the value, in the same style (Figma: one text with line breaks). */
+interface Fact { label: string; value: string; status?: boolean; lines?: string[] }
 interface Props {
   lang?: Lang;
   /** Project id: the hero image is the approved homepage cover. */
@@ -31,12 +32,13 @@ const c = (bp: string, dark = false) => `/assets/covers/${project}-${bp}${dark ?
       {facts.map((f) => (
         <div>
           <dt>{f.label}</dt>
-          <dd>{f.status && <span class="work-card__dot" aria-hidden="true"></span>}{f.value}</dd>
+          <dd>{f.status && <span class="work-card__dot" aria-hidden="true"></span>}{f.value}{f.lines?.map((line) => <><br>{line}</>)}</dd>
         </div>
       ))}
     </dl>
   </div>
   <div class="container">
+    {Astro.slots.has("media") ? <slot name="media" /> : <>
     {/* Desktop shows the tablet cover (1408px source) at 1200×798, as in Figma. */}
     <picture class="study-hero__media">
       <source media="(prefers-color-scheme: dark) and (min-width: 1024px)" srcset={`${c("tablet", true)} 1408w`} sizes="1200px" width="1200" height="798">
@@ -46,5 +48,6 @@ const c = (bp: string, dark = false) => `/assets/covers/${project}-${bp}${dark ?
       <source media="(prefers-color-scheme: dark)" srcset={`${c("mobile", true)} 3x`} width="358" height="238">
       <img src={c("mobile")} srcset={`${c("mobile")} 3x`} width="358" height="238" fetchpriority="high" decoding="async" alt={coverAlt}>
     </picture>
+    </>}
   </div>
 </header>

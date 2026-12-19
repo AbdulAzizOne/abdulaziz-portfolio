@@ -20,6 +20,8 @@ interface Props {
   study?: boolean;
   /** Error pages: no header/footer, not indexed. */
   bare?: boolean;
+  /** Draft pages (preview builds only): keep out of search engines. */
+  noindex?: boolean;
   lang?: Lang;
   /** Path of this page in the other language, if it has one. Adds hreflang
       links; the language switch falls back to the other language's home. */
@@ -36,6 +38,7 @@ const {
   home = false,
   study = false,
   bare = false,
+  noindex = false,
   lang = "en",
   alternate,
 } = Astro.props;
@@ -61,6 +64,7 @@ const pair = alternate ? { [lang]: path, [other]: alternate } as Record<Lang, st
   ) : (
     <>
       <meta name="description" content={description}>
+      {noindex && <meta name="robots" content="noindex">}
       <meta name="author" content={t.name}>
       <meta name="google-site-verification" content="-nG1wKJtrmgK22AbvAJdpewyquqKT23dPthQsD787BU">
       {home || study ? (

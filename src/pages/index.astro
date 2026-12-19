@@ -51,8 +51,8 @@ const jsonLd = {
   <span id="case-studies" aria-hidden="true"></span>{/* old links to /#case-studies */}
   <div class="container">
     <div class="work__head reveal">
-      <Eyebrow label={t.workEyebrow} />
-      <h2 class="work__title" id="work-title">{t.workTitle}</h2>
+      <Eyebrow label={t.workEyebrow(projects.length)} />
+      <h2 class="work__title" id="work-title">{t.workTitle(projects.length)}</h2>
     </div>
     <ol class="work__grid">
       {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}

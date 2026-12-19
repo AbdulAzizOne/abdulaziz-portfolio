@@ -9,7 +9,8 @@ const next = projects[(i + 1) % projects.length];
 const eyebrow = (lang === "ar" && next.ar?.eyebrow) || next.eyebrow;
 const subtitle = (lang === "ar" && next.ar?.subtitle) || next.subtitle;
 const toEnglish = lang === "ar" && !next.ar?.page;
-const c = (bp: string, dark = false) => `/assets/covers/${next.id}-${bp}${dark ? "-dark" : ""}.webp`;
+const rtl = lang === "ar" && next.coverRtl ? "-rtl" : "";
+const c = (bp: string, dark = false) => `/assets/covers/${next.coverName ?? next.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
 ---
 <nav class="study-next" aria-label={t.nextCase}>
   <div class="container">

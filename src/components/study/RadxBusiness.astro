@@ -1,0 +1,458 @@
+---
+/* RADX Business case study (Figma: ✅ Ready for dev › 07 · RADX Business, v6; images from the PNG media sets in 🖼️ Project Assets).
+   One template for both languages; the copy for each is below. Not on the
+   live site until it launches: only src/pages/[ar/]work/[draft].astro use it. */
+import Layout from "../../layouts/Layout.astro";
+import StudyHero from "./StudyHero.astro";
+import StudyGlance from "./StudyGlance.astro";
+import StudyHead from "./StudyHead.astro";
+import StudyMedia from "./StudyMedia.astro";
+import StudyCta from "./StudyCta.astro";
+import StudyNext from "./StudyNext.astro";
+import { type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+
+type Size = [number, number];
+/** 1x sizes per breakpoint [desktop, tablet, mobile] (Figma frames 1440 / 768 / 390). */
+const sizes: Record<string, [Size, Size, Size]> = {
+  "01-hero": [[1200, 760], [704, 446], [358, 227]],
+  "02-getting-started": [[1200, 848], [704, 497], [358, 253]],
+  "03-readiness-report": [[588, 420], [704, 503], [358, 256]],
+  "04-business-profile": [[588, 420], [704, 503], [358, 256]],
+  "05-inbox-assistant": [[588, 420], [704, 503], [358, 256]],
+  "06-orders-bookings": [[588, 420], [704, 503], [358, 256]],
+  "07-dashboard-live": [[588, 420], [704, 503], [358, 256]],
+  "08-needs-attention": [[588, 420], [704, 503], [358, 256]],
+  "09-partner-earnings": [[588, 420], [704, 503], [358, 256]],
+  "10-dashboard-live-dark": [[588, 420], [704, 503], [358, 256]],
+  "11-landing-first-screens": [[1200, 1108], [704, 650], [358, 593]],
+  "12-design-foundations": [[588, 653], [704, 782], [358, 398]],
+};
+
+const en = {
+  title: "RADX Business — Case Study · Abdulaziz Abu Dhair",
+  description: "A responsive web platform designed solo in 7 weeks: a free AI readiness check, one verified business profile, and portals for business owners, partners and the RADX team. Arabic-first, with English and mobile.",
+  eyebrow: "Case study · B2B platform · Responsive web",
+  subtitle: "One verified profile so AI recommends your business",
+  lead: "A responsive web platform I designed solo, end to end, in 7 weeks: from an audit of the previous system to more than 190 main screens for business owners, partners and the RADX team. Arabic-first, with English and mobile versions.",
+  facts: [
+    { label: "My role", value: "UX/UI Designer, end-to-end (solo)" },
+    { label: "Platform", value: "Responsive web · Arabic RTL & English · light & dark" },
+    { label: "Timeline", value: "7 weeks · Nov – Dec 2026" },
+    { label: "Status", value: "In development", status: true },
+  ],
+  heroAlt: "RADX Business: the AI readiness report for a restaurant, with a score of 49 out of 100, beside the business inbox where the AI assistant takes an order.",
+  glanceLabel: "Project scope & delivery",
+  glance: [
+    { label: "Duration", value: "7 weeks", text: "From the audit of the previous system to a complete design" },
+    { label: "Audit", value: "18", text: "Axes I used to check the previous system against the product requirements" },
+    { label: "Roles", value: "3", text: "Business owners, partners and the RADX team" },
+    { label: "Screens", value: "190+", text: "Main screens in Arabic, English and mobile" },
+  ],
+  challenge: "The challenge",
+  challengeTitle: ["A trusted profile", "that AI can cite."],
+  contextTitle: "Context",
+  context: "RADX Business is the business side of RADX. Owners run a free check from their website link to see how AI assistants read their business, then get one verified profile that AI can cite, and an AI assistant that replies to customers and takes their orders. The previous system was split across several portals with different layouts.",
+  didTitle: "What I did",
+  did: "I audited the previous system against the client’s product requirements, then turned an early wireframe into more than 190 main screens: onboarding and the check, the business portal, the partners portal, the admin console and a marketing site.",
+  problem: {
+    eyebrow: "01 — The problem", line1: "A system that couldn’t", line2: "sell its own offer",
+    lead: "Customers now ask AI with exact conditions, like place, time and budget, and it recommends the business with the clearest information, not always the best. The previous system didn’t help with that. I audited it screen by screen on desktop and mobile, then checked it against the client’s product requirements.",
+  },
+  findings: [
+    { tag: "Access", tone: "red", title: "A clearer way in", text: "The path from first visit to a working dashboard needed to be simpler.", fix: "A check-first entry that ends in an activated dashboard." },
+    { tag: "Onboarding", tone: "red", title: "Adding a business", text: "Adding a new business needed one clear flow.", fix: "The check starts from a website link, and partners add a business in one form that is reviewed before activation." },
+    { tag: "Data", tone: "red", title: "Trust in the numbers", text: "Reports needed clearer context for each number.", fix: "Every number shows its source and period, or says “no data yet”." },
+    { tag: "Language", tone: "gold", title: "Arabic and mobile", text: "Arabic and mobile needed the same care as English and desktop.", fix: "Arabic-first RTL with an English mirror, desktop and mobile for every screen." },
+    { tag: "Structure", tone: "gold", title: "One shared structure", text: "Each part of the product needed to share one layout.", fix: "One structure for business owners, partners and the RADX team: permissions change, the layout doesn’t." },
+  ],
+  keptLabel: "What we kept",
+  keptTitle: "Not everything needed rebuilding.",
+  kept: ["The card and type system that already worked", "Search, filters and export in tables", "Side panels for details, list + detail split", "Step-by-step claiming, which became “claim and activation”"],
+  flow: {
+    eyebrow: "02 — The core flow", line1: "Check, join, activate,", line2: "get requests",
+    lead: "We take a business owner from “does AI know my business?” to a live, verified profile, with a simple start and no account.",
+  },
+  flowAlt: "Four steps of the RADX Business onboarding: the public page with one website link field, the email for the report link, uploading the trade license, and choosing a plan.",
+  steps: ["Enter your website link", "Get the report link by email", "Upload your trade license", "Choose a plan and go live"],
+  stepLabel: "Step",
+  flowCaption: "From the public page to a live profile. The platform is Arabic-first; this is the English version.",
+  reportAlt: "The readiness report: a score out of 100, where the problem is, why, and the fix.",
+  reportCaption: "The report answers three questions for every score: where the problem is, why, and what fixes it. Then it suggests the right plan.",
+  profileAlt: "The business profile: every field with its source and trust level.",
+  profileCaption: "After activation, the business profile becomes one source: every field with its source and trust level.",
+  pivotLabel: "Pivotal moment",
+  pivotTitle: ["One field to", "start the check"],
+  pivot: "The check started with a WhatsApp verification code and a business search, then a report link on WhatsApp. The final flow asks for one thing: the website link. We read the site and ask AI assistants what customers ask, show the report right away and send its link by email, with no code, no account and no card. Proof of ownership comes later with the trade license, only when joining.",
+  decisionsHead: {
+    eyebrow: "03 — Key decisions", line1: "Six decisions that", line2: "shaped the platform",
+    lead: "Each one closes a specific gap in the previous system, and each is documented with its reason.",
+  },
+  decisions: [
+    ["Website link in, report by email", "The check needs only a website link. The report shows right away, and its link goes to the owner’s email: the first contact, and the way back to the report."],
+    ["License before payment", "Owners upload their trade license, and it is reviewed before activation. Plans and payment open only after approval."],
+    ["No number without a source", "Every figure shows its period and source, or says “no data yet”."],
+    ["Five levels of trust", "Every field has a source, a date and a trust level from 1 to 5. Owners see why, and raise it by uploading a document."],
+    ["One structure, one system", "One page structure for every portal, a web theme matched to the RADX app, and shadcn/ui as the component base."],
+    ["One inbox, one orders list", "Every messaging channel in one inbox, orders and bookings in one list, and the AI assistant replies from inside it."],
+  ],
+  inboxAlt: "The business inbox: conversations from every channel, with the AI assistant taking an order.",
+  inboxCaption: "One inbox for every channel, with the AI assistant replying from inside it.",
+  ordersAlt: "Orders and bookings in one list.",
+  ordersCaption: "Orders and bookings in one list, instead of two separate screens.",
+  portalsHead: {
+    eyebrow: "04 — One structure, three portals", line1: "One layout,", line2: "different permissions",
+    lead: "Business owners, partners and the RADX team work in the same page structure. What changes is what each role can see and do, not the layout they have to learn.",
+  },
+  roles: [
+    ["Business owner", "Tiered plans", "Tiered plans that start with a free check. Locked features show “Not in your plan” instead of disappearing."],
+    ["Partners", "Partners portal", "A portal where partners add businesses and follow their network, on the same structure."],
+    ["RADX team", "An admin console built on tasks", "The home screen is “what needs your attention”: everything waiting for a team decision, in one place."],
+  ],
+  businessAlt: "The business portal dashboard with a live profile.",
+  businessCaption: "Business portal: the same layout, with “needs your attention” as the first thing you see.",
+  adminAlt: "The admin console home: what needs the RADX team’s attention.",
+  adminCaption: "Admin console: “needs your attention” is the first thing the RADX team sees.",
+  partnersAlt: "The partners portal: earnings and network performance.",
+  partnersCaption: "Partners portal: the network and its performance at a glance.",
+  darkAlt: "The business portal dashboard in the dark theme.",
+  darkCaption: "Every portal comes in two themes, light and dark, from the same variables.",
+  landingHead: {
+    eyebrow: "05 — The landing pages", line1: "Landing pages", line2: "built to explain the offer",
+    lead: "Public pages explain the offer to each audience in plain words: a home page for business owners, and dedicated pages for the partners who take the product to market. Every page works in Arabic and English, light and dark, desktop and mobile, and ends in one clear next step.",
+  },
+  landingAlt: "The first screen of four RADX Business landing pages: the home page on desktop and mobile, the agents page, and the distributors page in Arabic and dark.",
+  landingCaption: "The first screen of each landing page: the home page for business owners on desktop and mobile, and the pages for agents and distributors. The distributors page is shown in Arabic and dark.",
+  howHead: {
+    eyebrow: "06 — How I worked", line1: "Written rules,", line2: "and AI under my review",
+    lead: "I used AI in production: building states, the English and mobile versions, and checking consistency across hundreds of frames. It saved me a lot of time, but I didn’t accept anything before reviewing and correcting it myself. To keep the work disciplined, I wrote binding rules it follows in every session.",
+  },
+  foundationsAlt: "RADX Business foundations: colour tokens in light and dark, and the type scale in Cairo and Noto Sans Arabic.",
+  foundationsCaption: "One system with the RADX app: shadcn/ui components, and light and dark themes from the same variables.",
+  methods: [
+    ["Binding rules before any change", "A rules page the AI reads before every session: naming, components, variables and RTL direction. No hard-coded colour and no new component without my approval."],
+    ["A log for every change", "Every edit gets a line in the changelog with its date and reason, and every question is logged until it’s settled with the RADX team."],
+    ["My review before approval", "AI speeds up production, and the decisions stay with me. I reviewed and corrected every screen before it counted as ready for development."],
+  ],
+  question: "“How do we help a non-technical shop owner get through the check, joining and activation without friction, and give partners and the RADX team their tools on the same structure?”",
+  questionWho: "The design question",
+  questionNote: "Set at the start of phase 1 · guided every decision",
+  questionMark: "Q",
+  statusHead: { eyebrow: "07 — Status", line1: "From idea to a complete system" },
+  outcome: [
+    ["So far", "I designed the whole platform in Arabic and English, for desktop and mobile, in light and dark themes.", true],
+    ["Next", "Results are measured after launch, so I don’t show outcome numbers here.", false],
+    ["What I learned · Delete first", "The biggest win was a deletion: from a verification code and a business search to one field for the website link. And every step moved to its moment, like the license that comes when joining, not at the check.", false],
+    ["What I learned · Fewer questions", "I proposed best-practice defaults for approval instead of open questions, so questions were settled faster.", false],
+  ] as [string, string, boolean][],
+  ctaTitle: "Building a B2B platform that has to earn trust?",
+  ctaText: "Tell me who it serves and where trust breaks today.",
+};
+
+const arCopy: typeof en = {
+  title: "RADX Business — دراسة حالة · عبدالعزيز أبو ضهير",
+  description: "منصة ويب متجاوبة صمّمتها وحدي خلال 7 أسابيع: فحص مجاني لجاهزية النشاط للذكاء الاصطناعي، وملف تجاري واحد موثّق، وبوابات لأصحاب الأنشطة والشركاء وفريق RADX. عربية أولاً، مع نسخة إنجليزية وموبايل.",
+  eyebrow: "دراسة حالة · منصة للشركات · ويب Responsive",
+  subtitle: "ملف واحد موثّق يجعل الذكاء الاصطناعي يرشّح نشاطك",
+  lead: "منصة ويب Responsive صمّمتها وحدي من البداية للنهاية في 7 أسابيع: من تدقيق النظام السابق، إلى أكثر من 190 شاشة رئيسية لأصحاب الأنشطة والشركاء وفريق RADX. عربية أولاً، مع نسخة إنجليزية ونسخة موبايل.",
+  facts: [
+    { label: "دوري", value: "مصمم UX/UI للمشروع كاملاً (وحدي)" },
+    { label: "المنصة", value: "ويب Responsive · عربي RTL وإنجليزي · فاتح وداكن" },
+    { label: "المدة", value: "7 أسابيع · نوفمبر – ديسمبر 2026" },
+    { label: "الحالة", value: "قيد التطوير", status: true },
+  ],
+  heroAlt: "RADX Business: تقرير جاهزية مطعم للذكاء الاصطناعي بدرجة 49 من 100، بجانب صندوق رسائل النشاط حيث يستلم المساعد الذكي طلباً.",
+  glanceLabel: "نطاق المشروع والتسليم",
+  glance: [
+    { label: "المدة", value: "7 أسابيع", text: "من تدقيق النظام السابق إلى تصميم كامل" },
+    { label: "التدقيق", value: "18", text: "محوراً قارنتُ عليها النظام السابق بمتطلبات المنتج" },
+    { label: "الأدوار", value: "3", text: "أصحاب الأنشطة والشركاء وفريق RADX" },
+    { label: "الشاشات", value: "+190", text: "شاشة رئيسية بالعربي والإنجليزي والموبايل" },
+  ],
+  challenge: "التحدي",
+  challengeTitle: ["ملف موثوق", "يستشهد به الذكاء الاصطناعي."],
+  contextTitle: "السياق",
+  context: "RADX Business هو الوجه التجاري لـ RADX: يفحص صاحب النشاط مجاناً من رابط موقعه كيف يقرأ مساعدو الذكاء الاصطناعي نشاطه، ثم يحصل على ملف واحد موثّق يستشهد به الذكاء الاصطناعي، ومساعد ذكي يرد على العملاء ويستلم طلباتهم. النظام السابق كان مقسوماً على عدة بوابات بأشكال مختلفة.",
+  didTitle: "ما فعلته",
+  did: "دققت النظام السابق وقارنته بمتطلبات المنتج عند العميل، ثم حوّلت وايرفريم أولي إلى أكثر من 190 شاشة رئيسية: التسجيل والفحص، وبوابة الشركات، وبوابة الشركاء، ولوحة الإدارة، وموقع تعريفي.",
+  problem: {
+    eyebrow: "01 — المشكلة", line1: "نظام لا يستطيع", line2: "أن يبيع عرضه",
+    lead: "العميل اليوم يسأل الذكاء الاصطناعي بشروط دقيقة، مثل المكان والوقت والميزانية، فيرشّح النشاط الأوضح معلوماتٍ، لا الأفضل بالضرورة. والنظام السابق لم يكن يساعد في ذلك. دققته شاشة بشاشة على الكمبيوتر والموبايل، ثم قارنته بمتطلبات المنتج عند العميل.",
+  },
+  findings: [
+    { tag: "الوصول", tone: "red", title: "طريق أوضح للبداية", text: "الطريق من أول زيارة إلى لوحة تحكم جاهزة كان يحتاج تبسيطاً.", fix: "دخول يبدأ بالفحص وينتهي بلوحة تحكم مفعّلة." },
+    { tag: "الإضافة", tone: "red", title: "إضافة نشاط", text: "إضافة نشاط جديد كانت تحتاج مساراً واحداً واضحاً.", fix: "الفحص يبدأ برابط الموقع، والشريك يضيف النشاط بنموذج واحد يُراجع قبل التفعيل." },
+    { tag: "البيانات", tone: "red", title: "الثقة بالأرقام", text: "التقارير كانت تحتاج سياقاً أوضح لكل رقم.", fix: "كل رقم يحمل مصدره وفترته، أو «لا بيانات بعد»." },
+    { tag: "اللغة", tone: "gold", title: "العربية والموبايل", text: "العربية والموبايل كانا يحتاجان نفس عناية الإنجليزية والكمبيوتر.", fix: "عربية أولاً RTL مع نسخة إنجليزية، وكمبيوتر وموبايل لكل شاشة." },
+    { tag: "الهيكل", tone: "gold", title: "هيكل واحد مشترك", text: "أجزاء المنتج كانت تحتاج تخطيطاً واحداً مشتركاً.", fix: "هيكل واحد لأصحاب الأنشطة والشركاء وفريق RADX، تتغير الصلاحيات لا الشكل." },
+  ],
+  keptLabel: "ما حافظنا عليه",
+  keptTitle: "ليس كل شيء يحتاج إعادة بناء.",
+  kept: ["نظام البطاقات والخطوط الذي كان يعمل", "البحث والفلاتر والتصدير في الجداول", "النوافذ الجانبية للتفاصيل، وتقسيم القائمة والتفاصيل", "المطالبة بخطوات، وصارت «المطالبة والتفعيل»"],
+  flow: {
+    eyebrow: "02 — الرحلة الأساسية", line1: "افحص، انضم، فعّل،", line2: "واستقبل الطلبات",
+    lead: "ننقل صاحب النشاط من «هل يعرف الذكاء الاصطناعي نشاطي؟» إلى ملف موثّق ومنشور، ببداية بسيطة بدون حساب.",
+  },
+  flowAlt: "أربع خطوات للانضمام إلى RADX Business: الصفحة العامة بخانة واحدة لرابط الموقع، والإيميل لاستلام رابط التقرير، ورفع الرخصة التجارية، واختيار الباقة.",
+  steps: ["اكتب رابط موقعك", "استلم رابط التقرير على الإيميل", "ارفع الرخصة التجارية", "اختر الباقة وابدأ"],
+  stepLabel: "الخطوة",
+  flowCaption: "من الصفحة العامة إلى ملف منشور. الواجهة عربية، فالخطوات تُقرأ من اليمين لليسار.",
+  reportAlt: "تقرير الجاهزية: درجة من 100، وأين المشكلة، ولماذا، وما الحل.",
+  reportCaption: "يجيب التقرير عن ثلاثة أسئلة لكل درجة: أين المشكلة، ولماذا، وما الحل. ثم يقترح الباقة المناسبة.",
+  profileAlt: "الملف التجاري: كل معلومة بمصدرها ومستوى ثقتها.",
+  profileCaption: "بعد التفعيل يصير الملف التجاري مصدراً واحداً: كل معلومة بمصدرها ومستوى ثقتها.",
+  pivotLabel: "لحظة مفصلية",
+  pivotTitle: ["خانة واحدة", "لبدء الفحص"],
+  pivot: "بدأ الفحص برمز تحقق على واتساب وبحث عن النشاط، ثم برابط تقرير على واتساب. الشكل النهائي يطلب شيئاً واحداً: رابط الموقع. نقرأ الموقع ونسأل مساعدي الذكاء الاصطناعي ما يسأله العملاء، ونعرض التقرير فوراً ونرسل رابطه على الإيميل، بلا رمز ولا حساب ولا بطاقة. وإثبات الملكية يأتي لاحقاً بالرخصة التجارية، عند الانضمام فقط.",
+  decisionsHead: {
+    eyebrow: "03 — القرارات الرئيسية", line1: "ستة قرارات", line2: "شكّلت المنصة",
+    lead: "كل قرار يسدّ فجوة محددة في النظام السابق، وكل قرار موثّق بسببه.",
+  },
+  decisions: [
+    ["رابط الموقع، والتقرير على الإيميل", "الفحص يحتاج رابط الموقع فقط، ويظهر التقرير فوراً ويصل رابطه إلى إيميل صاحب النشاط. أول تواصل، وطريق العودة إلى التقرير."],
+    ["الرخصة قبل الدفع", "يرفع صاحب النشاط رخصته التجارية وتُراجع قبل التفعيل. الباقات والدفع تُفتح بعد الموافقة فقط."],
+    ["لا رقم بلا مصدر", "كل رقم يحمل فترته ومصدره، أو «لا بيانات بعد»."],
+    ["خمسة مستويات ثقة", "لكل معلومة مصدر وتاريخ ومستوى ثقة من 1 إلى 5. يرى صاحب النشاط السبب، ويرفع المستوى برفع مستند."],
+    ["هيكل واحد ونظام واحد", "هيكل صفحة واحد لكل البوابات، وثيم ويب مطابق لتطبيق RADX، ومكوّنات shadcn/ui كقاعدة."],
+    ["صندوق واحد، وقائمة طلبات واحدة", "كل قنوات التواصل في صندوق واحد، والطلبات والحجوزات في قائمة واحدة، والمساعد الذكي يرد من داخله."],
+  ],
+  inboxAlt: "صندوق رسائل النشاط: محادثات من كل القنوات، والمساعد الذكي يستلم طلباً.",
+  inboxCaption: "صندوق رسائل واحد لكل القنوات، والمساعد الذكي يرد من داخله.",
+  ordersAlt: "الطلبات والحجوزات في قائمة واحدة.",
+  ordersCaption: "الطلبات والحجوزات في قائمة واحدة، بدل شاشتين منفصلتين.",
+  portalsHead: {
+    eyebrow: "04 — هيكل واحد وثلاث بوابات", line1: "شكل واحد،", line2: "وصلاحيات مختلفة",
+    lead: "أصحاب الأنشطة والشركاء وفريق RADX يعملون على هيكل الصفحة نفسه. ما يتغير هو ما يراه كل دور وما يستطيع فعله، لا التخطيط الذي عليه تعلّمه.",
+  },
+  roles: [
+    ["صاحب النشاط", "باقات متدرجة", "باقات متدرجة تبدأ بفحص مجاني، والميزات غير المتاحة تظهر «غير متاحة في باقتك» بدل أن تختفي."],
+    ["الشركاء", "بوابة الشركاء", "بوابة للشركاء يضيفون منها الأنشطة ويتابعون شبكتهم، على نفس الهيكل."],
+    ["فريق RADX", "لوحة إدارة مبنية على المهام", "الشاشة الرئيسية «ما يحتاج انتباهك»: كل ما ينتظر قراراً من الفريق في مكان واحد."],
+  ],
+  businessAlt: "لوحة تحكم بوابة الشركات بملف مفعّل.",
+  businessCaption: "بوابة الشركات: الشكل نفسه، و«ما يحتاج انتباهك» أول ما تراه.",
+  adminAlt: "الرئيسية في لوحة الإدارة: ما يحتاج انتباه فريق RADX.",
+  adminCaption: "لوحة الإدارة: «ما يحتاج انتباهك» أول ما يراه فريق RADX.",
+  partnersAlt: "بوابة الشركاء: الأرباح وأداء الشبكة.",
+  partnersCaption: "بوابة الشركاء: متابعة الشبكة والأداء بنظرة واحدة.",
+  darkAlt: "لوحة تحكم بوابة الشركات بالثيم الداكن.",
+  darkCaption: "كل بوابة بثيمين، فاتح وداكن، من نفس المتغيرات.",
+  landingHead: {
+    eyebrow: "05 — صفحات الهبوط", line1: "صفحات هبوط", line2: "تشرح العرض بوضوح",
+    lead: "صفحات عامة تشرح العرض لكل جمهور بكلمات بسيطة: صفحة رئيسية لأصحاب الأنشطة، وصفحات مخصّصة للشركاء الذين يوصلون المنتج للسوق. كل صفحة تعمل بالعربية والإنجليزية، بالوضعين الفاتح والداكن، على الكمبيوتر والموبايل، وتنتهي بخطوة واحدة واضحة.",
+  },
+  landingAlt: "أول شاشة من أربع صفحات هبوط لـ RADX Business: الرئيسية على الكمبيوتر والموبايل، وصفحة الوكلاء، وصفحة الموزعين بالإنجليزي وبالوضع الداكن.",
+  landingCaption: "أول شاشة من كل صفحة هبوط: الرئيسية لأصحاب الأعمال على الديسكتوب والموبايل، وصفحتا الوكلاء والموزعين. صفحة الموزعين معروضة بالإنجليزي وبالوضع الداكن.",
+  howHead: {
+    eyebrow: "06 — طريقة العمل", line1: "قواعد مكتوبة،", line2: "وذكاء اصطناعي تحت مراجعتي",
+    lead: "استخدمت الذكاء الاصطناعي في التنفيذ: بناء الحالات، والنسخة الإنجليزية والموبايل، وفحص الاتساق بين مئات الإطارات. وفّر عليّ وقتاً كثيراً، لكني لم أعتمد شيئاً قبل أن أراجعه وأصحّحه بنفسي. ولكي يبقى العمل منضبطاً، كتبت له قواعد ملزمة يتبعها في كل جلسة.",
+  },
+  foundationsAlt: "أساسيات تصميم RADX Business: متغيرات الألوان بالوضعين الفاتح والداكن، ومقاسات الخطوط بخطَّي Cairo وNoto Sans Arabic.",
+  foundationsCaption: "نظام واحد مع تطبيق RADX: مكوّنات shadcn/ui، وثيمان فاتح وداكن من نفس المتغيرات.",
+  methods: [
+    ["قواعد ملزمة قبل أي تعديل", "صفحة قواعد يقرأها الذكاء الاصطناعي قبل كل جلسة: التسمية، والمكوّنات، والمتغيرات، واتجاه RTL. لا لون ثابت ولا مكوّن جديد بدون موافقتي."],
+    ["سجل لكل تغيير", "كل تعديل له سطر في سجل التغييرات بتاريخه وسببه، وكل سؤال يُسجّل حتى يُحسم مع فريق RADX."],
+    ["مراجعتي قبل الاعتماد", "الذكاء الاصطناعي يسرّع الإنتاج، والقرار يبقى عندي. كل شاشة راجعتها وصحّحتها قبل أن تُعتبر جاهزة للتنفيذ."],
+  ],
+  question: "«كيف نساعد صاحب محل غير تقني على إكمال الفحص والانضمام والتفعيل بلا عناء، ونمنح الشركاء وفريق RADX أدواتهم على الهيكل نفسه؟»",
+  questionWho: "سؤال التصميم",
+  questionNote: "وُضع في بداية المرحلة الأولى · وجّه كل قرار",
+  questionMark: "؟",
+  statusHead: { eyebrow: "07 — الحالة", line1: "من الفكرة إلى نظام كامل" },
+  outcome: [
+    ["حتى الآن", "صمّمت المنصة كاملة بالعربي والإنجليزي، للكمبيوتر والموبايل، بثيمين فاتح وداكن.", true],
+    ["التالي", "النتائج تُقاس بعد الإطلاق، لذلك لا أعرض أرقام نتائج هنا.", false],
+    ["ما تعلّمته · الحذف أولاً", "أكبر مكسب كان حذفاً: من رمز تحقق وبحث عن النشاط إلى خانة واحدة لرابط الموقع. وكل خطوة أُجّلت إلى وقتها، مثل الرخصة التي تأتي عند الانضمام لا عند الفحص.", false],
+    ["ما تعلّمته · أسئلة أقل", "عرضت قرارات افتراضية بأفضل الممارسات للاعتماد بدل الأسئلة المفتوحة، فصارت الأسئلة تُحسم أسرع.", false],
+  ],
+  ctaTitle: "تبني منصة للشركات تحتاج أن تكسب الثقة؟",
+  ctaText: "أخبرني لمن تخدم وأين تنكسر الثقة اليوم.",
+};
+
+const c = ar ? arCopy : en;
+const path = ar ? "/ar/work/radx-business" : "/work/radx-business";
+const alternate = ar ? "/work/radx-business" : "/ar/work/radx-business";
+const m = (name: string) => {
+  const [desktop, tablet, mobile] = sizes[name];
+  return { project: "radx-business/v7", name, desktop, tablet, mobile, rtl: ar };
+};
+---
+<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" study noindex>
+<article class="study" aria-labelledby="case-title">
+  <StudyHero lang={lang} project="radx-business" eyebrow={c.eyebrow} title="RADX Business" subtitle={c.subtitle} lead={c.lead} facts={c.facts} coverAlt={c.heroAlt}>
+    <StudyMedia slot="media" {...m("01-hero")} alt={c.heroAlt} class="study-hero__media" />
+  </StudyHero>
+
+  <StudyGlance lang={lang} label={c.glanceLabel} tabletRow items={c.glance} />
+
+  <section class="study-section study-overview" aria-labelledby="overview-title">
+    <div class="container study-overview__grid">
+      <div class="study-overview__head">
+        <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>{c.challenge}</p>
+        <h2 class="study-overview__title" id="overview-title">{c.challengeTitle[0]}<br>{c.challengeTitle[1]}</h2>
+      </div>
+      <div class="study-overview__body">
+        <div><h3>{c.contextTitle}</h3><p>{c.context}</p></div>
+        <div><h3>{c.didTitle}</h3><p>{c.did}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section study-section--card" aria-labelledby="problem-title">
+    <div class="container">
+      <StudyHead id="problem-title" eyebrow={c.problem.eyebrow} line1={c.problem.line1} line2={c.problem.line2} lead={c.problem.lead} accent={false} />
+      <ul class="rb-findings">
+        {c.findings.map((f) => (
+          <li class="rb-card">
+            <span class:list={["rb-tag", `rb-tag--${f.tone}`]}>{f.tag}</span>
+            <h3 class="rb-card__title">{f.title}</h3>
+            <p class="rb-card__text">{f.text}</p>
+            <p class="rb-card__fix"><span aria-hidden="true">{ar ? "←" : "→"}</span> {f.fix}</p>
+          </li>
+        ))}
+        <li class="rb-card rb-card--kept theme-inverse">
+          <span class="rb-kept__label">{c.keptLabel}</span>
+          <h3 class="rb-card__title">{c.keptTitle}</h3>
+          <ul class="rb-kept__list">{c.kept.map((k) => <li>{k}</li>)}</ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="study-section" aria-labelledby="flow-title">
+    <div class="container">
+      <StudyHead id="flow-title" eyebrow={c.flow.eyebrow} line1={c.flow.line1} line2={c.flow.line2} lead={c.flow.lead} accent={false} />
+      <figure class="study-figure">
+        <StudyMedia {...m("02-getting-started")} alt={c.flowAlt} />
+        <ol class="rb-steps">
+          {c.steps.map((s, i) => <li><span>{c.stepLabel} {i + 1}</span>{s}</li>)}
+        </ol>
+        <figcaption>{c.flowCaption}</figcaption>
+      </figure>
+      <div class="study-pair rb-after">
+        <figure class="study-figure">
+          <StudyMedia {...m("03-readiness-report")} alt={c.reportAlt} />
+          <figcaption>{c.reportCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("04-business-profile")} alt={c.profileAlt} />
+          <figcaption>{c.profileCaption}</figcaption>
+        </figure>
+      </div>
+      <aside class="rb-pivot" aria-labelledby="pivot-title">
+        <div>
+          <p class="rb-pivot__label">{c.pivotLabel}</p>
+          <h3 class="rb-pivot__title" id="pivot-title">{c.pivotTitle[0]}<br>{c.pivotTitle[1]}</h3>
+        </div>
+        <p class="rb-pivot__text">{c.pivot}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="study-section study-section--card" aria-labelledby="decisions-title">
+    <div class="container">
+      <StudyHead id="decisions-title" eyebrow={c.decisionsHead.eyebrow} line1={c.decisionsHead.line1} line2={c.decisionsHead.line2} lead={c.decisionsHead.lead} accent={false} />
+      <ol class="study-decisions-row rb-decisions">
+        {c.decisions.map(([title, text], i) => (
+          <li><span class="study-decisions-row__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
+      <div class="study-pair rb-after">
+        <figure class="study-figure">
+          <StudyMedia {...m("05-inbox-assistant")} alt={c.inboxAlt} />
+          <figcaption>{c.inboxCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("06-orders-bookings")} alt={c.ordersAlt} />
+          <figcaption>{c.ordersCaption}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section" aria-labelledby="portals-title">
+    <div class="container">
+      <StudyHead id="portals-title" eyebrow={c.portalsHead.eyebrow} line1={c.portalsHead.line1} line2={c.portalsHead.line2} lead={c.portalsHead.lead} accent={false} />
+      <ul class="rb-roles">
+        {c.roles.map(([role, title, text]) => (
+          <li class="fact fact--md"><span class="fact__label">{role}</span><h3 class="rb-roles__title">{title}</h3><p class="fact__text">{text}</p></li>
+        ))}
+      </ul>
+      <div class="study-pair study-pair--rows rb-after rb-portals">
+        <figure class="study-figure">
+          <StudyMedia {...m("07-dashboard-live")} alt={c.businessAlt} />
+          <figcaption>{c.businessCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("08-needs-attention")} alt={c.adminAlt} />
+          <figcaption>{c.adminCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("09-partner-earnings")} alt={c.partnersAlt} />
+          <figcaption>{c.partnersCaption}</figcaption>
+        </figure>
+        <figure class="study-figure">
+          <StudyMedia {...m("10-dashboard-live-dark")} alt={c.darkAlt} />
+          <figcaption>{c.darkCaption}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section" aria-labelledby="landing-title">
+    <div class="container">
+      <StudyHead id="landing-title" eyebrow={c.landingHead.eyebrow} line1={c.landingHead.line1} line2={c.landingHead.line2} lead={c.landingHead.lead} accent={false} />
+      <figure class="study-figure">
+        <StudyMedia {...m("11-landing-first-screens")} alt={c.landingAlt} />
+        <figcaption>{c.landingCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="study-section study-section--muted" aria-labelledby="how-title">
+    <div class="container">
+      <StudyHead id="how-title" eyebrow={c.howHead.eyebrow} line1={c.howHead.line1} line2={c.howHead.line2} lead={c.howHead.lead} accent={false} />
+      <div class="study-split">
+        <figure class="study-figure">
+          <StudyMedia {...m("12-design-foundations")} alt={c.foundationsAlt} />
+          <figcaption>{c.foundationsCaption}</figcaption>
+        </figure>
+        <ol class="rb-methods">
+          {c.methods.map(([title, text], i) => (
+            <li class="rb-card"><span class="rb-methods__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3 class="rb-card__title">{title}</h3><p class="rb-card__text">{text}</p></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-quote theme-inverse" aria-label={c.questionWho}>
+    <figure class="container study-quote__inner">
+      <span class="study-quote__mark" aria-hidden="true">“</span>
+      <blockquote><p>{c.question}</p></blockquote>
+      <figcaption>
+        <span class="study-quote__avatar" aria-hidden="true">{c.questionMark}</span>
+        <span class="study-quote__who"><cite>{c.questionWho}</cite><span>{c.questionNote}</span></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="study-section" aria-labelledby="outcome-title">
+    <div class="container">
+      <StudyHead id="outcome-title" eyebrow={c.statusHead.eyebrow} line1={c.statusHead.line1} />
+      <div class="study-outcome study-outcome--rows">
+        {c.outcome.map(([label, text, lead]) => (
+          <div><h3>{label}</h3><p class:list={[lead && "study-outcome__lead"]}>{text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <StudyCta lang={lang} title={c.ctaTitle} text={c.ctaText} />
+</article>
+
+<StudyNext current="radx-business" lang={lang} />
+</Layout>
