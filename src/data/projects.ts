@@ -161,7 +161,6 @@ const allProjects: Project[] = [
     id: "radx-business",
     page: "radx-business",
     // Not on the live site until RADX Business launches (see showRadxBusiness).
-    draft: true,
     homeLayout: "card",
     tileBg: "var(--project-radx)",
     eyebrow: "AI Visibility · Web Platform",

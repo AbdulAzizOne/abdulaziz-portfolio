@@ -1,12 +1,13 @@
 ---
 /* RADX Business case study (Figma: ✅ Ready for dev › 07 · RADX Business, v6; images from the PNG media sets in 🖼️ Project Assets).
-   One template for both languages; the copy for each is below. Not on the
-   live site until it launches: only src/pages/[ar/]work/[draft].astro use it. */
+   One template for both languages; the copy for each is below. Used by
+   src/pages/work/radx-business.astro and src/pages/ar/work/radx-business.astro. */
 import Layout from "../../layouts/Layout.astro";
 import StudyHero from "./StudyHero.astro";
 import StudyGlance from "./StudyGlance.astro";
 import StudyHead from "./StudyHead.astro";
 import StudyMedia from "./StudyMedia.astro";
+import StudyQuote from "./StudyQuote.astro";
 import StudyCta from "./StudyCta.astro";
 import StudyNext from "./StudyNext.astro";
 import { type Lang } from "../../i18n/ui";
@@ -141,6 +142,10 @@ const en = {
   questionWho: "The design question",
   questionNote: "Set at the start of phase 1 · guided every decision",
   questionMark: "Q",
+  client: {
+    quote: "Abdulaziz designed the RADX Business platform end to end and made a complex B2B system feel simple for small business owners. He met every deadline and kept every screen organized and ready for our developers.",
+    name: "Mansour Marzouk", role: "Founder, RADX · Dubai, UAE", initials: "MM",
+  },
   statusHead: { eyebrow: "07 — Status", line1: "From idea to a complete system" },
   outcome: [
     ["So far", "I designed the whole platform in Arabic and English, for desktop and mobile, in light and dark themes.", true],
@@ -261,6 +266,10 @@ const arCopy: typeof en = {
   questionWho: "سؤال التصميم",
   questionNote: "وُضع في بداية المرحلة الأولى · وجّه كل قرار",
   questionMark: "؟",
+  client: {
+    quote: "صمّم عبدالعزيز منصة RADX Business بالكامل، وجعل نظامًا معقّدًا بين الشركات يبدو بسيطًا لأصحاب الأعمال الصغيرة. التزم بكل المواعيد، وأبقى كل شاشة منظّمة وجاهزة لمطوّرينا.",
+    name: "منصور مرزوق", role: "مؤسس RADX · دبي، الإمارات", initials: "م م",
+  },
   statusHead: { eyebrow: "07 — الحالة", line1: "من الفكرة إلى نظام كامل" },
   outcome: [
     ["حتى الآن", "صمّمت المنصة كاملة بالعربي والإنجليزي، للكمبيوتر والموبايل، بثيمين فاتح وداكن.", true],
@@ -275,12 +284,36 @@ const arCopy: typeof en = {
 const c = ar ? arCopy : en;
 const path = ar ? "/ar/work/radx-business" : "/work/radx-business";
 const alternate = ar ? "/work/radx-business" : "/ar/work/radx-business";
+const site = "https://abdulazizabudhair.com";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": `RADX Business — ${c.subtitle}`,
+    "description": c.description,
+    "url": `${site}${path}`,
+    "image": `${site}/assets/img/${ar ? "og-radx-business-ar.jpg" : "og-radx-business.jpg"}`,
+    "author": { "@type": "Person", "name": ar ? "عبدالعزيز أبو ضهير" : "Abdulaziz Abu Dhair", "url": ar ? `${site}/ar` : `${site}/` },
+    "creator": { "@type": "Person", "name": ar ? "عبدالعزيز أبو ضهير" : "Abdulaziz Abu Dhair", "url": ar ? `${site}/ar` : `${site}/` },
+    "genre": ar ? "منصة للشركات" : "B2B platform",
+    "inLanguage": lang,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "الرئيسية" : "Home", "item": ar ? `${site}/ar` : `${site}/` },
+      { "@type": "ListItem", "position": 2, "name": ar ? "أعمالي" : "Work", "item": ar ? `${site}/ar#work` : `${site}/#work` },
+      { "@type": "ListItem", "position": 3, "name": "RADX Business", "item": `${site}${path}` },
+    ],
+  },
+];
 const m = (name: string) => {
   const [desktop, tablet, mobile] = sizes[name];
   return { project: "radx-business/v7", name, desktop, tablet, mobile, rtl: ar };
 };
 ---
-<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" study noindex>
+<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" ogImage={ar ? "og-radx-business-ar.jpg" : "og-radx-business.jpg"} jsonLd={jsonLd} study>
 <article class="study" aria-labelledby="case-title">
   <StudyHero lang={lang} project="radx-business" eyebrow={c.eyebrow} title="RADX Business" subtitle={c.subtitle} lead={c.lead} facts={c.facts} coverAlt={c.heroAlt}>
     <StudyMedia slot="media" {...m("01-hero")} alt={c.heroAlt} class="study-hero__media" />
@@ -320,6 +353,17 @@ const m = (name: string) => {
         </li>
       </ul>
     </div>
+  </section>
+
+  <section class="study-quote theme-inverse" aria-label={c.questionWho}>
+    <figure class="container study-quote__inner">
+      <span class="study-quote__mark" aria-hidden="true">“</span>
+      <blockquote><p>{c.question}</p></blockquote>
+      <figcaption>
+        <span class="study-quote__avatar" aria-hidden="true">{c.questionMark}</span>
+        <span class="study-quote__who"><cite>{c.questionWho}</cite><span>{c.questionNote}</span></span>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="study-section" aria-labelledby="flow-title">
@@ -429,16 +473,7 @@ const m = (name: string) => {
     </div>
   </section>
 
-  <section class="study-quote theme-inverse" aria-label={c.questionWho}>
-    <figure class="container study-quote__inner">
-      <span class="study-quote__mark" aria-hidden="true">“</span>
-      <blockquote><p>{c.question}</p></blockquote>
-      <figcaption>
-        <span class="study-quote__avatar" aria-hidden="true">{c.questionMark}</span>
-        <span class="study-quote__who"><cite>{c.questionWho}</cite><span>{c.questionNote}</span></span>
-      </figcaption>
-    </figure>
-  </section>
+  <StudyQuote quote={c.client.quote} name={c.client.name} role={c.client.role} initials={c.client.initials} />
 
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
