@@ -1,7 +1,7 @@
 ---
 /* RADX Business case study (Figma: ✅ Ready for dev › 07 · RADX Business, v6; images from the PNG media sets in 🖼️ Project Assets).
-   One template for both languages; the copy for each is below. Not on the
-   live site until it launches: only src/pages/[ar/]work/[draft].astro use it. */
+   One template for both languages; the copy for each is below. Used by
+   src/pages/work/radx-business.astro and src/pages/ar/work/radx-business.astro. */
 import Layout from "../../layouts/Layout.astro";
 import StudyHero from "./StudyHero.astro";
 import StudyGlance from "./StudyGlance.astro";
@@ -284,12 +284,36 @@ const arCopy: typeof en = {
 const c = ar ? arCopy : en;
 const path = ar ? "/ar/work/radx-business" : "/work/radx-business";
 const alternate = ar ? "/work/radx-business" : "/ar/work/radx-business";
+const site = "https://abdulazizabudhair.com";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": `RADX Business — ${c.subtitle}`,
+    "description": c.description,
+    "url": `${site}${path}`,
+    "image": `${site}/assets/img/${ar ? "og-radx-business-ar.jpg" : "og-radx-business.jpg"}`,
+    "author": { "@type": "Person", "name": ar ? "عبدالعزيز أبو ضهير" : "Abdulaziz Abu Dhair", "url": ar ? `${site}/ar` : `${site}/` },
+    "creator": { "@type": "Person", "name": ar ? "عبدالعزيز أبو ضهير" : "Abdulaziz Abu Dhair", "url": ar ? `${site}/ar` : `${site}/` },
+    "genre": ar ? "منصة للشركات" : "B2B platform",
+    "inLanguage": lang,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "الرئيسية" : "Home", "item": ar ? `${site}/ar` : `${site}/` },
+      { "@type": "ListItem", "position": 2, "name": ar ? "أعمالي" : "Work", "item": ar ? `${site}/ar#work` : `${site}/#work` },
+      { "@type": "ListItem", "position": 3, "name": "RADX Business", "item": `${site}${path}` },
+    ],
+  },
+];
 const m = (name: string) => {
   const [desktop, tablet, mobile] = sizes[name];
   return { project: "radx-business/v7", name, desktop, tablet, mobile, rtl: ar };
 };
 ---
-<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" study noindex>
+<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" ogImage={ar ? "og-radx-business-ar.jpg" : "og-radx-business.jpg"} jsonLd={jsonLd} study>
 <article class="study" aria-labelledby="case-title">
   <StudyHero lang={lang} project="radx-business" eyebrow={c.eyebrow} title="RADX Business" subtitle={c.subtitle} lead={c.lead} facts={c.facts} coverAlt={c.heroAlt}>
     <StudyMedia slot="media" {...m("01-hero")} alt={c.heroAlt} class="study-hero__media" />

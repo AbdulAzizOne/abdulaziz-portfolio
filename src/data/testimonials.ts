@@ -23,7 +23,7 @@ export const testimonials: Testimonial[] = [
     quote: "Abdulaziz redesigned the RADX app end to end. He quickly understood our vision and turned it into a clear Arabic-first experience that makes users trust an assistant acting on their behalf. He met every deadline and backed each decision with a reason, which made approvals fast. I highly recommend working with him.",
     name: "Mansour Marzouk",
     excerpt: "Abdulaziz redesigned the RADX app end to end. He quickly understood our vision and turned it into a clear Arabic-first experience that makes users trust an assistant acting on their behalf. He met every deadline and backed each decision with a reason, which made approvals fast.",
-    arExcerpt: "أعاد عبدالعزيز تصميم تطبيق RADX من البداية إلى النهاية. فهم رؤيتنا بسرعة، وحوّلها إلى تجربة واضحة تضع العربية أولًا، وتجعل المستخدمين يثقون بمساعد يتصرف نيابةً عنهم. التزم بكل المواعيد، ودعم كل قرار بسبب واضح، ما جعل الموافقات سريعة.",
+    arExcerpt: "أعاد عبدالعزيز تصميم تطبيق RADX بالكامل. فهم رؤيتنا بسرعة وحوّلها إلى تجربة واضحة تبدأ بالعربية، تجعل المستخدمين يثقون بمساعد يتصرّف نيابةً عنهم. التزم بكل موعد، ودعم كل قرار بسبب واضح، ما سرّع الموافقات.",
     role: "Founder, RADX · Dubai, UAE",
     ar: {
       name: "منصور مرزوق",
@@ -35,7 +35,7 @@ export const testimonials: Testimonial[] = [
     quote: "Great UX/UI design and wireframing. He provided multiple prototypes in Figma and delivered high-fidelity designs for our tablet app, creating the best possible user experience. I highly recommend hiring him and would definitely work with Abdulaziz again.",
     name: "Ameed J.",
     excerpt: "Great UX/UI design and wireframing. He provided multiple prototypes in Figma and delivered high-fidelity designs for our tablet app, creating the best possible user experience.",
-    arExcerpt: "تصميم UX/UI وإطارات أولية رائعة. قدّم عدة نماذج أولية في Figma، وسلّم تصاميم عالية الدقة لتطبيقنا على التابلت، بأفضل تجربة مستخدم ممكنة.",
+    arExcerpt: "تصميم UX/UI وWireframes رائعة. قدّم نماذج أولية متعددة على Figma وسلّم تصاميم عالية الدقة لتطبيق التابلت، ما أنتج أفضل تجربة مستخدم ممكنة.",
     role: "Founder, ZenRaise · USA",
     ar: {
       name: "عميد ج.",
@@ -46,6 +46,7 @@ export const testimonials: Testimonial[] = [
   {
     quote: "The Crpton dashboard reached a new level of quality thanks to Abdulaziz's UX/UI expertise. His thoughtful design decisions greatly enhanced the overall user experience.",
     name: "Alaa Al-Najjar",
+    arExcerpt: "وصلت لوحة تحكم Crpton إلى مستوى جديد من الجودة بفضل خبرة عبدالعزيز في UX/UI. قراراته التصميمية المدروسة حسّنت تجربة المستخدم بشكل كبير.",
     role: "Founder, Crpton · Bethlehem, Palestine",
     ar: {
       name: "علاء النجار",
@@ -101,11 +102,10 @@ export const testimonials: Testimonial[] = [
     },
   },
   {
-    // RADX Business (Figma Homepage v7, 19 Dec): fifth card when expanded. Hidden until RB launches.
+    // RADX Business (Figma Homepage v7, 19 Dec): fifth card when expanded.
     quote: "Abdulaziz designed the RADX Business platform end to end and made a complex B2B system feel simple for small business owners. He met every deadline and kept every screen organized and ready for our developers.",
     name: "Mansour Marzouk",
     key: "Mansour Marzouk · RADX Business",
-    draft: true,
     role: "Founder, RADX · Dubai, UAE",
     ar: {
       name: "منصور مرزوق",
