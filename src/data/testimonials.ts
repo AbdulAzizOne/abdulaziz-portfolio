@@ -9,10 +9,14 @@ export interface Testimonial {
   arExcerpt?: string;
   /** Not shown on the site yet (e.g. the full quote is still missing). */
   pending?: boolean;
+  /** Lookup key for homeOrder when one person has two quotes (defaults to name). */
+  key?: string;
+  /** About a draft project: shown only where drafts are shown (previews), hidden in production. */
+  draft?: boolean;
 }
 
 /** Home-page order (Figma v3): featured, two stacked beside it, then the rest. */
-export const homeOrder = ["Mansour Marzouk", "Tareq Maayah", "Alaa Al-Najjar", "Ameed J.", "Tareq Nassif", "Ahmad Al-Nimr", "Omrie Abu Madi"];
+export const homeOrder = ["Mansour Marzouk", "Tareq Maayah", "Alaa Al-Najjar", "Ameed J.", "Tareq Nassif", "Ahmad Al-Nimr", "Omrie Abu Madi", "Mansour Marzouk · RADX Business"];
 
 export const testimonials: Testimonial[] = [
   {
@@ -94,6 +98,19 @@ export const testimonials: Testimonial[] = [
       name: "طارق معايعة",
       quote: "أظهر عبدالعزيز مستوى عاليًا من الاحترافية، مصحوبًا بفهم عميق لمجاله. وأؤمن تمامًا بأنه مصمم كفء قادر على تقديم منتجات عالية الجودة.",
       role: "الرئيس التنفيذي، EXALT Technologies · رام الله، فلسطين",
+    },
+  },
+  {
+    // RADX Business (Figma Homepage v7, 19 Dec): fifth card when expanded. Hidden until RB launches.
+    quote: "Abdulaziz designed the RADX Business platform end to end and made a complex B2B system feel simple for small business owners. He met every deadline and kept every screen organized and ready for our developers.",
+    name: "Mansour Marzouk",
+    key: "Mansour Marzouk · RADX Business",
+    draft: true,
+    role: "Founder, RADX · Dubai, UAE",
+    ar: {
+      name: "منصور مرزوق",
+      quote: "صمّم عبدالعزيز منصة RADX Business بالكامل، وجعل نظامًا معقّدًا بين الشركات يبدو بسيطًا لأصحاب الأعمال الصغيرة. التزم بكل المواعيد، وأبقى كل شاشة منظّمة وجاهزة لمطوّرينا.",
+      role: "مؤسس RADX · دبي، الإمارات",
     },
   },
   {

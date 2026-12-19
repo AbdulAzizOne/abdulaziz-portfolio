@@ -3,6 +3,7 @@ import Eyebrow from "./Eyebrow.astro";
 import TestimonialCard from "./TestimonialCard.astro";
 import { homeOrder, testimonials } from "../data/testimonials";
 import { type Lang, ui } from "../i18n/ui";
+import { showDrafts } from "../data/projects";
 
 interface Props {
   lang?: Lang;
@@ -14,7 +15,7 @@ const rtl = lang === "ar";
 // Home-page order and excerpts (Figma v3); Arabic where there is a translation.
 // Pending quotes (no approved full text yet) are not displayed.
 const items = homeOrder
-  .map((name) => testimonials.find((q) => q.name === name && !q.pending))
+  .map((key) => testimonials.find((q) => (q.key ?? q.name) === key && !q.pending && (showDrafts || !q.draft)))
   .filter((q) => q !== undefined)
   .map((q) => {
     const tr = lang === "ar" ? q.ar : undefined;

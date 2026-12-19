@@ -7,6 +7,7 @@ import StudyHero from "./StudyHero.astro";
 import StudyGlance from "./StudyGlance.astro";
 import StudyHead from "./StudyHead.astro";
 import StudyMedia from "./StudyMedia.astro";
+import StudyQuote from "./StudyQuote.astro";
 import StudyCta from "./StudyCta.astro";
 import StudyNext from "./StudyNext.astro";
 import { type Lang } from "../../i18n/ui";
@@ -141,6 +142,10 @@ const en = {
   questionWho: "The design question",
   questionNote: "Set at the start of phase 1 · guided every decision",
   questionMark: "Q",
+  client: {
+    quote: "Abdulaziz designed the RADX Business platform end to end and made a complex B2B system feel simple for small business owners. He met every deadline and kept every screen organized and ready for our developers.",
+    name: "Mansour Marzouk", role: "Founder, RADX · Dubai, UAE", initials: "MM",
+  },
   statusHead: { eyebrow: "07 — Status", line1: "From idea to a complete system" },
   outcome: [
     ["So far", "I designed the whole platform in Arabic and English, for desktop and mobile, in light and dark themes.", true],
@@ -261,6 +266,10 @@ const arCopy: typeof en = {
   questionWho: "سؤال التصميم",
   questionNote: "وُضع في بداية المرحلة الأولى · وجّه كل قرار",
   questionMark: "؟",
+  client: {
+    quote: "صمّم عبدالعزيز منصة RADX Business بالكامل، وجعل نظامًا معقّدًا بين الشركات يبدو بسيطًا لأصحاب الأعمال الصغيرة. التزم بكل المواعيد، وأبقى كل شاشة منظّمة وجاهزة لمطوّرينا.",
+    name: "منصور مرزوق", role: "مؤسس RADX · دبي، الإمارات", initials: "م م",
+  },
   statusHead: { eyebrow: "07 — الحالة", line1: "من الفكرة إلى نظام كامل" },
   outcome: [
     ["حتى الآن", "صمّمت المنصة كاملة بالعربي والإنجليزي، للكمبيوتر والموبايل، بثيمين فاتح وداكن.", true],
@@ -320,6 +329,17 @@ const m = (name: string) => {
         </li>
       </ul>
     </div>
+  </section>
+
+  <section class="study-quote theme-inverse" aria-label={c.questionWho}>
+    <figure class="container study-quote__inner">
+      <span class="study-quote__mark" aria-hidden="true">“</span>
+      <blockquote><p>{c.question}</p></blockquote>
+      <figcaption>
+        <span class="study-quote__avatar" aria-hidden="true">{c.questionMark}</span>
+        <span class="study-quote__who"><cite>{c.questionWho}</cite><span>{c.questionNote}</span></span>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="study-section" aria-labelledby="flow-title">
@@ -429,16 +449,7 @@ const m = (name: string) => {
     </div>
   </section>
 
-  <section class="study-quote theme-inverse" aria-label={c.questionWho}>
-    <figure class="container study-quote__inner">
-      <span class="study-quote__mark" aria-hidden="true">“</span>
-      <blockquote><p>{c.question}</p></blockquote>
-      <figcaption>
-        <span class="study-quote__avatar" aria-hidden="true">{c.questionMark}</span>
-        <span class="study-quote__who"><cite>{c.questionWho}</cite><span>{c.questionNote}</span></span>
-      </figcaption>
-    </figure>
-  </section>
+  <StudyQuote quote={c.client.quote} name={c.client.name} role={c.client.role} initials={c.client.initials} />
 
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
