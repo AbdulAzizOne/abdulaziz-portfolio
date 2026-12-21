@@ -29,7 +29,7 @@ export const clientRows: ClientLogo[][] = [
   [
     { file: "zenraise", alt: "ZenRaise", width: 150, height: 87 },
     { file: "qetaf", alt: "Qetaf Medical", width: 150, height: 87 },
-    { file: "vbooking", alt: "VBooking", width: 150, height: 87 },
+    { file: "booking-platform", alt: "Booking Platform", width: 150, height: 87 },
     { file: "ris", alt: "RIS Enterprise Solutions", width: 150, height: 87 },
     { file: "radx-2026", alt: "RADX", width: 150, height: 87 },
     { file: "crpton", alt: "Crpton", width: 150, height: 87 },

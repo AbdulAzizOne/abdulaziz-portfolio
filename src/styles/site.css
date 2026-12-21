@@ -144,7 +144,7 @@
   --project-crpton: #e7ece5;
   --project-zenraise: #ebe8f1;
   --project-alard: #ede8dc;
-  --project-vbooking: #e4eaef;
+  --project-booking-platform: #e4eaef;
   --project-radx: #e6e8f1;
 
   --font-en-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -1135,7 +1135,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Testimonials (Figma: Homepage — Final v3 + expanded state) ---------- */
 .testimonials { padding-block: 96px; background: var(--card); }
-.testimonials__head { display: flex; flex-direction: column; gap: 16px; }
+.testimonials__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .testimonials__title {
   font-family: var(--font-en-heading);
   font-weight: 700;

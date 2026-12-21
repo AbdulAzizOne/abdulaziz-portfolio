@@ -113,13 +113,23 @@
       "permanent": true
     },
     {
+      "source": "/work/vbooking",
+      "destination": "/work/booking-platform",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/work/vbooking",
+      "destination": "/ar/work/booking-platform",
+      "statusCode": 301
+    },
+    {
       "source": "/work/vbooking-community",
-      "destination": "/work/vbooking",
+      "destination": "/work/booking-platform",
       "permanent": true
     },
     {
       "source": "/work/vbooking-turbo-suite",
-      "destination": "/work/vbooking",
+      "destination": "/work/booking-platform",
       "permanent": true
     },
     {
