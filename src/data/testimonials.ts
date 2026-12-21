@@ -56,7 +56,7 @@ export const testimonials: Testimonial[] = [
     role: "Founder, Crpton · Bethlehem, Palestine",
     ar: {
       name: "علاء أ.",
-      initials: "ع ن",
+      initials: "ع أ",
       quote: "وصلت لوحة تحكم Crpton إلى مستوى جديد من الجودة بفضل خبرة عبدالعزيز في UX/UI، فقد عزّزت قراراته التصميمية المدروسة تجربة المستخدم بشكل كبير.",
       role: "مؤسس Crpton · بيت لحم، فلسطين",
     },
@@ -78,13 +78,13 @@ export const testimonials: Testimonial[] = [
   {
     quote: "Abdulaziz has been doing a great job so far on the UI/UX work for our new website. He understands the direction well, is responsive to feedback, and has been helping translate our ideas into a clearer and more user-friendly website experience. His work shows good attention to structure, visual flow, and overall usability, and we appreciate the progress made so far. Looking forward to seeing the project continue to develop.",
     name: "Ahmad A.",
-    initials: "AN",
+    initials: "AA",
     excerpt: "… He understands the direction well, is responsive to feedback, and has been helping translate our ideas into a clearer and more user-friendly website experience.",
     arExcerpt: "… يفهم التوجّه جيداً، ويتجاوب مع الملاحظات، ويساعدنا على تحويل أفكارنا إلى تجربة موقع أوضح وأسهل للمستخدم.",
     role: "Digital Marketing Manager, AL'ARD · Nablus, Palestine",
     ar: {
       name: "أحمد أ.",
-      initials: "أ ن",
+      initials: "أ أ",
       quote: "يقوم عبدالعزيز بعمل رائع حتى الآن في تصميم UI/UX لموقعنا الجديد. فهو يفهم التوجه جيدًا، ويتجاوب مع الملاحظات، ويساعدنا على تحويل أفكارنا إلى تجربة موقع أوضح وأسهل في الاستخدام. يُظهر عمله اهتمامًا جيدًا بالبنية والتسلسل البصري وسهولة الاستخدام عمومًا، ونحن نقدّر التقدم الذي تحقق حتى الآن، ونتطلع إلى أن نرى المشروع يواصل تطوره.",
       role: "مدير التسويق الرقمي، AL'ARD · نابلس، فلسطين",
     },
