@@ -42,6 +42,8 @@ export interface Project {
       `page`: the case study also exists in Arabic, at /ar/work/<page>. */
   ar?: {
     page?: boolean;
+    /** Arabic project name, when it differs from `title`. */
+    title?: string;
     eyebrow: string;
     subtitle: string;
     summary: string;
@@ -80,12 +82,12 @@ const allProjects: Project[] = [
     layout: "wide",
     ar: {
       page: true,
-      eyebrow: "مساعد ذكي · تطبيق جوال · منشور",
-      subtitle: "مساعد عربي ينجز المهام نيابةً عنك",
+      eyebrow: "مساعد ذكي · تطبيق موبايل · متاح الآن",
+      subtitle: "مساعد عربي ينجز المهام عنك",
       summary: "أعدت تصميمه بالكامل خلال 5 أسابيع — تدقيق، ودراسة 10 منافسين، و40 شاشة مبنية حول مسار واحد: اطلب، وافق، تابع، واحصل على النتيجة.",
       decision: "لا شيء يحدث من دونك: يعرض المساعد بالضبط ما سيفعله، ثم ينتظر موافقتك قبل أن يرسل أي رسالة أو يحجز أي شيء.",
       role: "مصمم UX/UI، من البداية للنهاية",
-      outcome: "يعمل على iOS و Android",
+      outcome: "متاح على iOS وأندرويد",
       alts: ["تطبيق RADX: مجموعة شاشات من متجر التطبيقات لمساعد RADX الذكي الناطق بالعربية."],
       cardAlts: ["مجموعة شاشات تطبيق RADX من متجر التطبيقات."]
     },
@@ -128,11 +130,11 @@ const allProjects: Project[] = [
     ar: {
       page: true,
       eyebrow: "الرعاية الصحية · إدارة العيادات",
-      subtitle: "نقل نظام العيادات من جهاز المكتب إلى أي جهاز",
+      subtitle: "نقل نظام العيادات من جهاز المكتب إلى أي مكان",
       summary: "إعادة بناء نظام عيادات كان حبيس أجهزة المكتب ليصبح تطبيق ويب يعمل من المتصفح، مع تطبيق جوال مرافق — سجلات المرضى، ومخطط أسنان تفاعلي، وخطط العلاج، والفواتير في مكان واحد.",
       decision: "مخطط الأسنان هو قلب الشاشة. العلاجات والملاحظات والفواتير كلها تبدأ بنقرة على سنّ، وهذا ما يجعله نظاماً لعيادات الأسنان لا نظام CRM عاماً.",
       role: "مصمم UX/UI، من البداية للنهاية",
-      outcome: "يعمل ويُستخدم يوميًا في عيادات حقيقية",
+      outcome: "يعمل ويُستخدم يومياً في عيادات حقيقية",
       alts: ["تطبيق Crpton على الويب: تبويب الحسابات المالية لمريض، ويعرض إجمالي الرسوم والدفعات والتأمين والرصيد."],
       cardAlts: ["مخطط أسنان تفاعلي في تطبيق Crpton لإدارة خطط العلاج."]
     },
@@ -319,12 +321,12 @@ const allProjects: Project[] = [
     ]
   },
   {
-    id: "vbooking",
-    page: "vbooking",
+    id: "booking-platform",
+    page: "booking-platform",
     homeLayout: "card",
-    tileBg: "var(--project-vbooking)",
+    tileBg: "var(--project-booking-platform)",
     eyebrow: "Travel Tech · B2C + B2B",
-    title: "VBooking",
+    title: "Booking Platform",
     subtitle: "One travel platform, two sides — travelers and travel agents",
     summary: "A traveler community with AI trip planning and real travel experts, and a workspace for agents that unifies booking, a CRM pipeline and the Ask Genie AI assistant.",
     decision: "One system with two sides: travelers plan with AI and real experts, while agents book, track and follow up in a single workspace.",
@@ -333,23 +335,24 @@ const allProjects: Project[] = [
     layout: "wide",
     ar: {
       page: true,
-      eyebrow: "تقنيات السفر · للمسافرين والشركات",
-      subtitle: "منصة سفر واحدة بوجهين — للمسافرين ولوكلاء السفر",
+      title: "منصة حجوزات",
+      eyebrow: "تقنيات السفر · B2C + B2B",
+      subtitle: "منصة سفر واحدة بجانبين — المسافرون ووكلاء السفر",
       summary: "مجتمع للمسافرين فيه تخطيط للرحلات بالذكاء الاصطناعي وخبراء سفر حقيقيون، ومساحة عمل للوكلاء تجمع الحجز ومسار المبيعات (CRM) ومساعد Ask Genie الذكي.",
       decision: "نظام واحد بجانبين: يخطط المسافرون رحلاتهم بالذكاء الاصطناعي ومع خبراء حقيقيين، بينما يحجز الوكلاء ويتابعون عملاءهم في مساحة عمل واحدة.",
       role: "مصمم UX/UI، من البداية للنهاية",
       outcome: "الجانبان قيد التطوير",
-      alts: ["صفحة رحلة في مجتمع VBooking لمغامرة مدتها 7 أيام في طوكيو ومدن اليابان، مع معرض صور والسعر وأزرار الحجز."],
-      cardAlts: ["لوحة إدارة حجوزات الوكلاء في VBooking.", "صفحة رحلة في مجتمع VBooking للمسافرين."]
+      alts: ["صفحة رحلة في مجتمع منصة حجوزات لمغامرة مدتها 7 أيام في طوكيو ومدن اليابان، مع معرض صور والسعر وأزرار الحجز."],
+      cardAlts: ["لوحة إدارة حجوزات الوكلاء في منصة حجوزات.", "صفحة رحلة في مجتمع منصة حجوزات للمسافرين."]
     },
     images: [
       {
-        src: "/assets/img/vbooking-1-1368.webp",
-        srcset: "/assets/img/vbooking-1-1368.webp 1368w, /assets/img/vbooking-1-2736.webp 2736w",
+        src: "/assets/img/booking-platform-1-1368.webp",
+        srcset: "/assets/img/booking-platform-1-1368.webp 1368w, /assets/img/booking-platform-1-2736.webp 2736w",
         sizes: "(min-width: 1448px) 790px, (min-width: 961px) 55vw, 94vw",
         width: 2736,
         height: 1780,
-        alt: "VBooking Community trip page for a 7-day Tokyo and Japan city adventure, with photo gallery, price and booking actions."
+        alt: "Booking Platform Community trip page for a 7-day Tokyo and Japan city adventure, with photo gallery, price and booking actions."
       }
     ],
     cardImages: [
@@ -359,15 +362,15 @@ const allProjects: Project[] = [
         sizes: "413px",
         width: 2736,
         height: 1780,
-        alt: "VBooking's agent-facing Turbo Suite: a CRM pipeline of quotations."
+        alt: "The booking platform's agent-facing Turbo Suite: a CRM pipeline of quotations."
       },
       {
-        src: "/assets/img/vbooking-1-1368.webp",
-        srcset: "/assets/img/vbooking-1-1368.webp 1368w, /assets/img/vbooking-1-2736.webp 2736w",
+        src: "/assets/img/booking-platform-1-1368.webp",
+        srcset: "/assets/img/booking-platform-1-1368.webp 1368w, /assets/img/booking-platform-1-2736.webp 2736w",
         sizes: "413px",
         width: 2736,
         height: 1780,
-        alt: "VBooking Community trip page for a 7-day Tokyo and Japan city adventure."
+        alt: "Booking Platform Community trip page for a 7-day Tokyo and Japan city adventure."
       }
     ]
   }

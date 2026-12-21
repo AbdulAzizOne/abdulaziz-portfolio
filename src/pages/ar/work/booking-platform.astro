@@ -4,7 +4,6 @@ import StudyHero from "../../../components/study/StudyHero.astro";
 import StudyGlance from "../../../components/study/StudyGlance.astro";
 import StudyHead from "../../../components/study/StudyHead.astro";
 import StudyMedia from "../../../components/study/StudyMedia.astro";
-import StudyQuote from "../../../components/study/StudyQuote.astro";
 import StudyCta from "../../../components/study/StudyCta.astro";
 import StudyNext from "../../../components/study/StudyNext.astro";
 
@@ -12,10 +11,10 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "VBooking — منصة سفر واحدة بوجهين",
+    "name": "منصة حجوزات — منصة سفر واحدة بجانبين",
     "description": "مجتمع للمسافرين مع تخطيط رحلات بالذكاء الاصطناعي وخبراء سفر حقيقيين، ومساحة عمل لوكلاء السفر توحّد الحجز ومسار CRM ومساعد Ask Genie الذكي.",
-    "url": "https://abdulazizabudhair.com/ar/work/vbooking",
-    "image": "https://abdulazizabudhair.com/assets/img/og-vbooking.jpg",
+    "url": "https://abdulazizabudhair.com/ar/work/booking-platform",
+    "image": "https://abdulazizabudhair.com/assets/img/og-booking-platform-ar.jpg",
     "author": { "@type": "Person", "name": "عبدالعزيز أبو ضهير", "url": "https://abdulazizabudhair.com/ar" },
     "creator": { "@type": "Person", "name": "عبدالعزيز أبو ضهير", "url": "https://abdulazizabudhair.com/ar" },
     "genre": "تقنيات السفر · مستهلكين وشركات",
@@ -27,28 +26,28 @@ const jsonLd = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdulazizabudhair.com/ar" },
       { "@type": "ListItem", "position": 2, "name": "أعمالي", "item": "https://abdulazizabudhair.com/ar#work" },
-      { "@type": "ListItem", "position": 3, "name": "VBooking", "item": "https://abdulazizabudhair.com/ar/work/vbooking" }
+      { "@type": "ListItem", "position": 3, "name": "منصة حجوزات", "item": "https://abdulazizabudhair.com/ar/work/booking-platform" }
     ]
   }
 ];
 ---
 <Layout
-  title="VBooking — دراسة حالة · عبدالعزيز أبو ضهير"
+  title="منصة حجوزات — دراسة حالة · عبدالعزيز أبو ضهير"
   description="مجتمع للمسافرين يجمع تخطيط الرحلات بالذكاء الاصطناعي وخبراء سفر حقيقيين، ومساحة عمل للوكلاء توحّد الحجز وخط مبيعات CRM والمساعد الذكي Ask Genie."
-  path="/ar/work/vbooking"
-  alternate="/work/vbooking"
+  path="/ar/work/booking-platform"
+  alternate="/work/booking-platform"
   lang="ar"
   ogType="article"
-  ogImage="og-vbooking-ar.jpg"
+  ogImage="og-booking-platform-ar.jpg"
   jsonLd={jsonLd}
   study
 >
 <article class="study" aria-labelledby="case-title">
   <StudyHero
     lang="ar"
-    project="vbooking"
+    project="booking-platform"
     eyebrow="دراسة حالة · تقنيات السفر · B2C + B2B"
-    title="VBooking"
+    title="منصة حجوزات"
     subtitle="منصة سفر واحدة بجانبين — المسافرون ووكلاء السفر"
     lead="مجتمع للمسافرين يجمع تخطيط الرحلات بالذكاء الاصطناعي وخبراء سفر حقيقيين، ومساحة عمل للوكلاء توحّد الحجز وخط مبيعات CRM والمساعد الذكي Ask Genie."
     facts={[
@@ -58,7 +57,7 @@ const jsonLd = [
       { label: "الحالة", value: "الجانبان قيد التطوير", status: true },
     ]}
     stackFacts
-    coverAlt="صفحة رحلة في VBooking Community لمغامرة 7 أيام في طوكيو ومدن اليابان، فوق خط مبيعات CRM في Turbo Suite."
+    coverAlt="صفحة رحلة في منصة حجوزات Community لمغامرة 7 أيام في طوكيو ومدن اليابان، فوق خط مبيعات CRM في Turbo Suite."
   />
 
   <StudyGlance lang="ar" items={[
@@ -75,7 +74,7 @@ const jsonLd = [
       <div class="study-overview__body">
         <div>
           <h3>السياق</h3>
-          <p>هدفت VBooking إلى توحيد قطاع سفر مجزّأ في منصة واحدة بجانبين: Community، حيث يخطط المسافرون رحلاتهم ويحجزونها، وTurbo Suite، حيث يبني وكلاء السفر الرحلات ويبيعونها. يلتقي الجانبان على الرحلة نفسها — طلب من مسافر في Community يصل كعميل محتمل في خط مبيعات الوكيل.</p>
+          <p>هدفت منصة حجوزات إلى توحيد قطاع سفر مجزّأ في منصة واحدة بجانبين: Community، حيث يخطط المسافرون رحلاتهم ويحجزونها، وTurbo Suite، حيث يبني وكلاء السفر الرحلات ويبيعونها. يلتقي الجانبان على الرحلة نفسها — طلب من مسافر في Community يصل كعميل محتمل في خط مبيعات الوكيل.</p>
         </div>
         <div>
           <h3>المشكلة</h3>
@@ -100,11 +99,11 @@ const jsonLd = [
       </ol>
       <div class="study-pair study-pair--after">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="02-destination-hub-tokyo" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="مركز وجهة طوكيو في VBooking مع المعلومات وملخص بالذكاء الاصطناعي واختصارات للفنادق والأنشطة." />
+          <StudyMedia project="booking-platform/v2" name="02-destination-hub-tokyo" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="مركز وجهة طوكيو في منصة حجوزات مع المعلومات وملخص بالذكاء الاصطناعي واختصارات للفنادق والأنشطة." />
           <figcaption>مركز وجهة طوكيو — معلومات، وملخص بالذكاء الاصطناعي، واختصارات للفنادق والأنشطة وغيرها.</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="03-travel-expert-profile" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="ملف خبير سفر في VBooking مع التقييمات والمتابعين والباقات." />
+          <StudyMedia project="booking-platform/v2" name="03-travel-expert-profile" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="ملف خبير سفر في منصة حجوزات مع التقييمات والمتابعين والباقات." />
           <figcaption>ملف خبير السفر — التقييمات والمتابعون والباقات.</figcaption>
         </figure>
       </div>
@@ -121,16 +120,16 @@ const jsonLd = [
         <li class="fact fact--md"><span class="fact__label">04</span><h3 class="fact__value">Ask Genie كتبويب أساسي</h3><p class="fact__text">ليس لوحة جانبية: يصف الوكلاء ما يحتاجه العميل بلغة بسيطة ويحصلون على العروض فوراً.</p></li>
       </ol>
       <figure class="study-figure study-figure--after-facts">
-        <StudyMedia project="vbooking/v2" name="05-turbo-crm-pipeline" desktop={[1200, 775]} tablet={[704, 455]} mobile={[358, 241]} alt="خط مبيعات CRM في Turbo Suite من VBooking: كل عميل محتمل في عرض Kanban واحد من New إلى Paid." />
+        <StudyMedia project="booking-platform/v2" name="05-turbo-crm-pipeline" desktop={[1200, 775]} tablet={[704, 455]} mobile={[358, 241]} alt="خط مبيعات CRM في Turbo Suite من منصة حجوزات: كل عميل محتمل في عرض Kanban واحد من New إلى Paid." />
         <figcaption>خط مبيعات CRM — كل عميل محتمل في عرض Kanban واحد: New ← Sent ← Follow ups ← Viewed ← Paid.</figcaption>
       </figure>
       <div class="study-pair study-pair--after">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="04-itinerary-builder" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="منشئ البرامج في Turbo Suite من VBooking: عرض سعر لطوكيو يوماً بيوم." />
+          <StudyMedia project="booking-platform/v2" name="04-itinerary-builder" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="منشئ البرامج في Turbo Suite من منصة حجوزات: عرض سعر لطوكيو يوماً بيوم." />
           <figcaption>منشئ البرامج — عرض سعر لطوكيو يوماً بيوم مع Generate with AI.</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="06-turbo-suite-home" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="الصفحة الرئيسية لـ Turbo Suite من VBooking: Ask Genie وأحدث العروض وتحليلات المبيعات." />
+          <StudyMedia project="booking-platform/v2" name="06-turbo-suite-home" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="الصفحة الرئيسية لـ Turbo Suite من منصة حجوزات: Ask Genie وأحدث العروض وتحليلات المبيعات." />
           <figcaption>الصفحة الرئيسية لـ Turbo Suite — Ask Genie، وأحدث العروض، وتحليلات المبيعات.</figcaption>
         </figure>
       </div>
@@ -139,11 +138,11 @@ const jsonLd = [
 
   <section class="study-section study-section--muted" aria-labelledby="marketing-title">
     <div class="container">
-      <StudyHead id="marketing-title" eyebrow="03 — الموقع التسويقي · الباب الأمامي" line1="باب أمامي واحد" line2="لمنصة متعددة المنتجات" lead="تبيع VBooking منتجات كثيرة لأعمال مختلفة جداً. وكان على الصفحة الرئيسية أن تتيح لكل زائر إيجاد طريقه خلال تمرير واحد." accent={false} />
+      <StudyHead id="marketing-title" eyebrow="03 — الموقع التسويقي · الباب الأمامي" line1="باب أمامي واحد" line2="لمنصة متعددة المنتجات" lead="تبيع منصة حجوزات منتجات كثيرة لأعمال مختلفة جداً. وكان على الصفحة الرئيسية أن تتيح لكل زائر إيجاد طريقه خلال تمرير واحد." accent={false} />
       <div class="study-split study-split--marketing">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="07-marketing-homepage" desktop={[588, 627]} tablet={[704, 751]} mobile={[358, 380]} alt="الصفحة الرئيسية لموقع VBooking التسويقي: بطاقات المنتجات، وTurbo Suite حسب نوع العمل، ونقاط دخول حسب الدور." />
-          <figcaption>الصفحة الرئيسية لـ VBooking.</figcaption>
+          <StudyMedia project="booking-platform/v2" name="07-marketing-homepage" desktop={[588, 627]} tablet={[704, 751]} mobile={[358, 380]} alt="الصفحة الرئيسية للموقع التسويقي لمنصة حجوزات: بطاقات المنتجات، وTurbo Suite حسب نوع العمل، ونقاط دخول حسب الدور." />
+          <figcaption>الصفحة الرئيسية لمنصة حجوزات.</figcaption>
         </figure>
         <ol class="study-decisions study-decisions--stack">
           <li class="fact fact--md"><span class="fact__label">01</span><h3 class="fact__value">المنتجات كصف واحد من البطاقات</h3><p class="fact__text">محرك بحث، ووكيل ذكي، ومنشئ عطلات، وCRM وغيرها — اتساع المنصة يُقرأ بنظرة قبل أي تفاصيل.</p></li>
@@ -154,24 +153,17 @@ const jsonLd = [
     </div>
   </section>
 
-  <StudyQuote
-    quote="بناءً على تجربتي الطويلة في العمل معه، أستطيع القول بصدق إن لمساته الإبداعية دائماً متقنة ومدروسة. هو محترف للغاية، ومتعاون بشكل استثنائي، ولم يقصّر في أي مرحلة. أنصح بشدة بالعمل معه."
-    name="عمري أبو ماضي"
-    role="مؤسس VBooking · دبي، الإمارات"
-    initials="ع أ"
-  />
-
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
       <StudyHead id="outcome-title" eyebrow="04 — النتيجة" line1="الجانبان قيد التطوير" />
       <div class="study-outcome">
         <div>
           <h3>النتيجة</h3>
-          <p class="study-outcome__lead">الجانبان قيد التطوير. وطوال المشروع راجعت كل مرحلة مع أصحاب القرار في VBooking — ملاحظاتهم شكّلت فكرة نقاط الدخول الثلاث للتخطيط، وأظهرت أين ما زال التنقّل القديم بين الأدوات يتسرّب إلى سير العمل الجديد.</p>
+          <p class="study-outcome__lead">الجانبان قيد التطوير. وطوال المشروع راجعت كل مرحلة مع أصحاب القرار في منصة حجوزات — ملاحظاتهم شكّلت فكرة نقاط الدخول الثلاث للتخطيط، وأظهرت أين ما زال التنقّل القديم بين الأدوات يتسرّب إلى سير العمل الجديد.</p>
         </div>
         <div>
           <h3>ماذا تعلّمت</h3>
-          <p>تصميم المنصتين معاً أوضح أن المسافر وخبير السفر ووكيل السفر ثلاثة أشخاص مختلفين حتى وهم ينظرون إلى الرحلة نفسها. وحدّد التحليل المكثّف للمنافسين أين اختارت VBooking أن تتميّز: الجمع بين التخطيط بالذكاء الاصطناعي وإنسان حقيقي خلف كل عرض سعر، وخط مبيعات CRM موحّد بدل تكرار ما تفعله كل أداة حجز أخرى.</p>
+          <p>تصميم المنصتين معاً أوضح أن المسافر وخبير السفر ووكيل السفر ثلاثة أشخاص مختلفين حتى وهم ينظرون إلى الرحلة نفسها. وحدّد التحليل المكثّف للمنافسين أين اختارت منصة حجوزات أن تتميّز: الجمع بين التخطيط بالذكاء الاصطناعي وإنسان حقيقي خلف كل عرض سعر، وخط مبيعات CRM موحّد بدل تكرار ما تفعله كل أداة حجز أخرى.</p>
         </div>
       </div>
     </div>
@@ -180,6 +172,6 @@ const jsonLd = [
   <StudyCta lang="ar" title="تبني منصة بأكثر من جانب؟" text="أخبرني من تخدم، وأين تلتقي رحلاتهم." />
 </article>
 
-<StudyNext current="vbooking" lang="ar" />
+<StudyNext current="booking-platform" lang="ar" />
 
 </Layout>

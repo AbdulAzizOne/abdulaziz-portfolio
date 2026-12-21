@@ -7,6 +7,7 @@ const t = ui[lang];
 const i = projects.findIndex((p) => p.page === current);
 const next = projects[(i + 1) % projects.length];
 const eyebrow = (lang === "ar" && next.ar?.eyebrow) || next.eyebrow;
+const title = (lang === "ar" && next.ar?.title) || next.title;
 const subtitle = (lang === "ar" && next.ar?.subtitle) || next.subtitle;
 const toEnglish = lang === "ar" && !next.ar?.page;
 const rtl = lang === "ar" && next.coverRtl ? "-rtl" : "";
@@ -17,7 +18,7 @@ const c = (bp: string, dark = false) => `/assets/covers/${next.coverName ?? next
     <a class="study-next__card" href={caseHref(next, lang)} hreflang={toEnglish ? "en" : undefined}>
       <span class="study-next__text">
         <span class="study-next__eyebrow">{t.nextCase}{toEnglish && t.inEnglish} · {eyebrow}</span>
-        <span class="study-next__title">{next.title}</span>
+        <span class="study-next__title">{title}</span>
         <span class="study-next__subtitle">{subtitle}</span>
         <span class="text-link study-next__link">{t.readCase} <span aria-hidden="true">{t.arrow}</span></span>
       </span>

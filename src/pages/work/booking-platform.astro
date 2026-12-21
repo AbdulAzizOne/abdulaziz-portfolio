@@ -4,7 +4,6 @@ import StudyHero from "../../components/study/StudyHero.astro";
 import StudyGlance from "../../components/study/StudyGlance.astro";
 import StudyHead from "../../components/study/StudyHead.astro";
 import StudyMedia from "../../components/study/StudyMedia.astro";
-import StudyQuote from "../../components/study/StudyQuote.astro";
 import StudyCta from "../../components/study/StudyCta.astro";
 import StudyNext from "../../components/study/StudyNext.astro";
 
@@ -12,10 +11,10 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "VBooking — One travel platform, two sides",
+    "name": "Booking Platform — One travel platform, two sides",
     "description": "A traveler community with AI trip planning and real travel experts, and a workspace for agents that unifies booking, a CRM pipeline and the Ask Genie AI assistant.",
-    "url": "https://abdulazizabudhair.com/work/vbooking",
-    "image": "https://abdulazizabudhair.com/assets/img/og-vbooking.jpg",
+    "url": "https://abdulazizabudhair.com/work/booking-platform",
+    "image": "https://abdulazizabudhair.com/assets/img/og-booking-platform.jpg",
     "author": { "@type": "Person", "name": "Abdulaziz Abu Dhair", "url": "https://abdulazizabudhair.com/" },
     "creator": { "@type": "Person", "name": "Abdulaziz Abu Dhair", "url": "https://abdulazizabudhair.com/" },
     "genre": "Travel tech · B2C + B2B",
@@ -27,26 +26,26 @@ const jsonLd = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdulazizabudhair.com/" },
       { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://abdulazizabudhair.com/#work" },
-      { "@type": "ListItem", "position": 3, "name": "VBooking", "item": "https://abdulazizabudhair.com/work/vbooking" }
+      { "@type": "ListItem", "position": 3, "name": "Booking Platform", "item": "https://abdulazizabudhair.com/work/booking-platform" }
     ]
   }
 ];
 ---
 <Layout
-  title="VBooking — Case Study · Abdulaziz Abu Dhair"
+  title="Booking Platform — Case Study · Abdulaziz Abu Dhair"
   description="A traveler community with AI trip planning and real travel experts, and a workspace for agents that unifies booking, a CRM pipeline and the Ask Genie AI assistant — designed end to end as one system."
-  path="/work/vbooking"
-  alternate="/ar/work/vbooking"
+  path="/work/booking-platform"
+  alternate="/ar/work/booking-platform"
   ogType="article"
-  ogImage="og-vbooking.jpg"
+  ogImage="og-booking-platform.jpg"
   jsonLd={jsonLd}
   study
 >
 <article class="study" aria-labelledby="case-title">
   <StudyHero
-    project="vbooking"
+    project="booking-platform"
     eyebrow="Case study · Travel tech · B2C + B2B"
-    title="VBooking"
+    title="Booking Platform"
     subtitle="One travel platform, two sides — travelers and travel agents"
     lead="A traveler community with AI trip planning and real travel experts, and a workspace for agents that unifies booking, a CRM pipeline and the Ask Genie AI assistant."
     facts={[
@@ -56,7 +55,7 @@ const jsonLd = [
       { label: "Status", value: "Both sides in development", status: true },
     ]}
     stackFacts
-    coverAlt="VBooking Community trip page for a 7-day Tokyo and Japan city adventure, over the Turbo Suite CRM pipeline."
+    coverAlt="Booking Platform Community trip page for a 7-day Tokyo and Japan city adventure, over the Turbo Suite CRM pipeline."
   />
 
   <StudyGlance items={[
@@ -73,7 +72,7 @@ const jsonLd = [
       <div class="study-overview__body">
         <div>
           <h3>Context</h3>
-          <p>VBooking set out to unify a fragmented travel industry under one platform with two sides: Community, where travelers plan and book trips, and Turbo Suite, where travel agents build and sell them. Both sides meet on the same trip — a request from a traveler in Community lands as a lead in an agent’s pipeline.</p>
+          <p>The booking platform set out to unify a fragmented travel industry under one platform with two sides: Community, where travelers plan and book trips, and Turbo Suite, where travel agents build and sell them. Both sides meet on the same trip — a request from a traveler in Community lands as a lead in an agent’s pipeline.</p>
         </div>
         <div>
           <h3>Problem</h3>
@@ -98,11 +97,11 @@ const jsonLd = [
       </ol>
       <div class="study-pair study-pair--after">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="02-destination-hub-tokyo" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="VBooking destination hub for Tokyo with facts, AI summary and shortcuts to hotels and things to do." />
+          <StudyMedia project="booking-platform/v2" name="02-destination-hub-tokyo" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="Booking Platform destination hub for Tokyo with facts, AI summary and shortcuts to hotels and things to do." />
           <figcaption>Destination hub for Tokyo — facts, AI summary and shortcuts to hotels, things to do and more.</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="03-travel-expert-profile" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="VBooking travel expert profile with ratings, followers and packages." />
+          <StudyMedia project="booking-platform/v2" name="03-travel-expert-profile" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="Booking Platform travel expert profile with ratings, followers and packages." />
           <figcaption>Travel expert profile — ratings, followers and packages.</figcaption>
         </figure>
       </div>
@@ -119,16 +118,16 @@ const jsonLd = [
         <li class="fact fact--md"><span class="fact__label">04</span><h3 class="fact__value">Ask Genie as a first-class tab</h3><p class="fact__text">Not a side panel: agents describe what a customer needs in plain language and get offers back immediately.</p></li>
       </ol>
       <figure class="study-figure study-figure--after-facts">
-        <StudyMedia project="vbooking/v2" name="05-turbo-crm-pipeline" desktop={[1200, 775]} tablet={[704, 455]} mobile={[358, 241]} alt="VBooking Turbo Suite CRM pipeline: every lead in one Kanban view from New to Paid." />
+        <StudyMedia project="booking-platform/v2" name="05-turbo-crm-pipeline" desktop={[1200, 775]} tablet={[704, 455]} mobile={[358, 241]} alt="Booking Platform Turbo Suite CRM pipeline: every lead in one Kanban view from New to Paid." />
         <figcaption>CRM pipeline — every lead in one Kanban view: New → Sent → Follow ups → Viewed → Paid.</figcaption>
       </figure>
       <div class="study-pair study-pair--after">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="04-itinerary-builder" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="VBooking Turbo Suite itinerary builder: a day-by-day Tokyo quotation." />
+          <StudyMedia project="booking-platform/v2" name="04-itinerary-builder" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="Booking Platform Turbo Suite itinerary builder: a day-by-day Tokyo quotation." />
           <figcaption>Itinerary builder — a day-by-day Tokyo quotation with Generate with AI.</figcaption>
         </figure>
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="06-turbo-suite-home" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="VBooking Turbo Suite home: Ask Genie, latest offers and sales analytics." />
+          <StudyMedia project="booking-platform/v2" name="06-turbo-suite-home" desktop={[588, 477]} tablet={[704, 571]} mobile={[358, 288]} alt="Booking Platform Turbo Suite home: Ask Genie, latest offers and sales analytics." />
           <figcaption>Turbo Suite home — Ask Genie, latest offers and sales analytics.</figcaption>
         </figure>
       </div>
@@ -137,11 +136,11 @@ const jsonLd = [
 
   <section class="study-section study-section--muted" aria-labelledby="marketing-title">
     <div class="container">
-      <StudyHead id="marketing-title" eyebrow="03 — Marketing site · The front door" line1="One front door for a" line2="multi-product platform" lead="VBooking sells many products to very different businesses. The homepage had to let each visitor find their own way in within a scroll." accent={false} />
+      <StudyHead id="marketing-title" eyebrow="03 — Marketing site · The front door" line1="One front door for a" line2="multi-product platform" lead="The booking platform sells many products to very different businesses. The homepage had to let each visitor find their own way in within a scroll." accent={false} />
       <div class="study-split study-split--marketing">
         <figure class="study-figure">
-          <StudyMedia project="vbooking/v2" name="07-marketing-homepage" desktop={[588, 627]} tablet={[704, 751]} mobile={[358, 380]} alt="The VBooking marketing homepage: product tiles, Turbo Suite by business type, and role-based entry points." />
-          <figcaption>VBooking homepage.</figcaption>
+          <StudyMedia project="booking-platform/v2" name="07-marketing-homepage" desktop={[588, 627]} tablet={[704, 751]} mobile={[358, 380]} alt="The Booking Platform marketing homepage: product tiles, Turbo Suite by business type, and role-based entry points." />
+          <figcaption>Booking platform homepage.</figcaption>
         </figure>
         <ol class="study-decisions study-decisions--stack">
           <li class="fact fact--md"><span class="fact__label">01</span><h3 class="fact__value">Products as one row of tiles</h3><p class="fact__text">Search engine, AI agent, holiday builder, CRM and more — the breadth of the platform reads at a glance before any detail.</p></li>
@@ -152,24 +151,17 @@ const jsonLd = [
     </div>
   </section>
 
-  <StudyQuote
-    quote="Based on my long-term experience working with him, I can truly say that his creative touches are always flawless and well-crafted. He is highly professional, exceptionally cooperative, and has never fallen short at any stage. I highly recommend working with him."
-    name="Omrie Abu Madi"
-    role="Founder, VBooking · Dubai, UAE"
-    initials="OA"
-  />
-
   <section class="study-section" aria-labelledby="outcome-title">
     <div class="container">
       <StudyHead id="outcome-title" eyebrow="04 — Outcome" line1="Both sides in development" />
       <div class="study-outcome">
         <div>
           <h3>Outcome</h3>
-          <p class="study-outcome__lead">Both sides are in development. Throughout the project I reviewed each stage with VBooking’s stakeholders — their feedback shaped the three-entry-point approach to planning and showed where the old tool-hopping workflow still leaked into the new one.</p>
+          <p class="study-outcome__lead">Both sides are in development. Throughout the project I reviewed each stage with the platform’s stakeholders — their feedback shaped the three-entry-point approach to planning and showed where the old tool-hopping workflow still leaked into the new one.</p>
         </div>
         <div>
           <h3>What I learned</h3>
-          <p>Designing both platforms at once made it clear that a traveler, a travel expert and a travel agent are three different people even when they’re looking at the same trip. Heavy competitor analysis shaped where VBooking chose to differentiate: pairing AI planning with a real human behind every quote, and a unified CRM pipeline instead of copying what every other booking tool already did.</p>
+          <p>Designing both platforms at once made it clear that a traveler, a travel expert and a travel agent are three different people even when they’re looking at the same trip. Heavy competitor analysis shaped where the platform chose to differentiate: pairing AI planning with a real human behind every quote, and a unified CRM pipeline instead of copying what every other booking tool already did.</p>
         </div>
       </div>
     </div>
@@ -178,6 +170,6 @@ const jsonLd = [
   <StudyCta title="Building a platform with more than one side?" text="Tell me who it serves, and where their journeys meet." />
 </article>
 
-<StudyNext current="vbooking" />
+<StudyNext current="booking-platform" />
 
 </Layout>
