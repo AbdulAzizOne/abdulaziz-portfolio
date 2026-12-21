@@ -24,6 +24,12 @@ export default defineConfig({
       lastmod: new Date(),
       // Pairs /x with /ar/x and adds hreflang alternates to both entries.
       i18n: { defaultLocale: "en", locales: { en: "en", ar: "ar" } },
+      // Same x-default as the page <head> (Layout.astro): the English version.
+      // Both entries of a pair share one links array, so copy it.
+      serialize(item) {
+        const en = item.links?.find((l) => l.lang === "en");
+        return en ? { ...item, links: [...item.links, { ...en, lang: "x-default" }] } : item;
+      },
     }),
   ],
   vite: {
