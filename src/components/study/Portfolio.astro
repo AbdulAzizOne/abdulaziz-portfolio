@@ -1,0 +1,306 @@
+---
+/* My Website case study (Figma 09 · My Website — Case Study Final v1), English and Arabic. */
+import Layout from "../../layouts/Layout.astro";
+import StudyHead from "./StudyHead.astro";
+import StudyMedia from "./StudyMedia.astro";
+import StudyCta from "./StudyCta.astro";
+import StudyNext from "./StudyNext.astro";
+import { type Lang, homePath, ui, workPath } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const t = ui[lang];
+
+const en = {
+  name: "My Website",
+  title: "My Website — Case Study · Abdulaziz Abu Dhair",
+  description: "How I designed my portfolio in Figma and built it with Claude: one link that stays current, in English and Arabic, light and dark, not a new PDF every time.",
+  eyebrow: "CASE STUDY · PORTFOLIO",
+  h1: "One link, not a new file every time",
+  lead: "My website is my portfolio, in English and Arabic. I designed it in Figma, built it with Claude’s help, and published it on my own domain.",
+  facts: [
+    ["My role", "Design, build direction and review"],
+    ["Design", "Figma"],
+    ["Build", "Claude · Astro"],
+    ["Publishing", "GitHub · Vercel"],
+  ],
+  problem: {
+    eyebrow: "01 — THE PROBLEM",
+    title: "A PDF can’t update once sent",
+    lead: "I wanted clients to always see my latest projects. With a PDF, every update means a new version and another message. A link stays the same while the page behind it updates.",
+    pdf: { title: "With a PDF", points: ["Every update means a new file.", "The old version stays with whoever has it."] },
+    link: { title: "With a link", points: ["I update the page once.", "The link a client already has opens the latest version."] },
+  },
+  build: {
+    eyebrow: "02 — HOW IT WAS BUILT",
+    title: "Three steps, and nothing goes live without a preview",
+    steps: [
+      { media: "04-design", title: "Designed", text: "Every page in two languages and three sizes, light and dark, from components and one set of colors and type." },
+      { media: "05-build", title: "Built", text: "The design becomes code with Claude’s help, on Astro: static pages and a single JavaScript file." },
+      { media: "06-publish", title: "Published", text: "Every change opens on a preview link that I review first. Vercel publishes it only after I approve." },
+    ],
+  },
+  themes: {
+    eyebrow: "03 — THEMES",
+    title: "Light or dark, to match the visitor’s device",
+    lead: "The site follows the device setting automatically. Every color in the design has two values, so the whole page switches with no extra button.",
+  },
+  decision: {
+    eyebrow: "04 — KEY DECISION",
+    title: "Arabic is more than a translation",
+    lead: "The whole page changes direction: the menu, the arrows and the order of the cards. One set of styles in the code serves both languages.",
+    scope: [
+      ["What’s built", "A static site, in English and Arabic."],
+      ["What isn’t built", "No back end and no database. The site doesn’t need them."],
+    ],
+  },
+  current: {
+    eyebrow: "05 — KEEPING IT CURRENT",
+    title: "Every update has a clear path",
+    lead: "A link only helps if what’s behind it is current. So I designed the way it updates along with the site itself.",
+    items: [
+      ["Everything is a component", "I design a card or a button once, and one change reaches every page."],
+      ["A new version beside the old one", "I don’t edit an approved page. I design the new version beside it, compare, then approve."],
+      ["A log for every change", "I record what changed and where, so whoever builds the page knows exactly what to update."],
+      ["New project, new page", "Each project has its own page and link, so I can send a client exactly what matters to them."],
+    ],
+  },
+  ctaTitle: "Your next page, designed and built.",
+  ctaText: "I design it, and once you approve it, you get it coded.",
+  alts: {
+    "01-hero": "The homepage in light and dark on desktop, with the mobile version in front",
+    "02-pdf": "Three PDF portfolio pages stacked on each other, each an older version",
+    "03-link": "The projects page under one address, abdulazizabudhair.com",
+    "04-design": "The homepage designed in Figma, mobile and desktop frames side by side",
+    "05-build": "The HTML structure of the page: main, then the work, process and about sections",
+    "06-publish": "The published homepage with a check mark above it",
+    "07-light-dark": "One homepage split in two halves, dark and light",
+    "08-arabic": "The Arabic homepage, laid out right to left",
+    "09-english": "The English homepage, laid out left to right",
+  } as Record<string, string>,
+};
+
+const arCopy: typeof en = {
+  name: "موقعي الشخصي",
+  title: "موقعي الشخصي — دراسة حالة · عبدالعزيز أبو ضهير",
+  description: "كيف صمّمت معرض أعمالي على Figma وبنيته بمساعدة Claude: رابط واحد يتحدّث، بالعربية والإنجليزية، فاتح وداكن، بدل ملف PDF جديد كل مرة.",
+  eyebrow: "دراسة حالة · معرض أعمال",
+  h1: "رابط واحد، بدل ملف جديد كل مرة",
+  lead: "موقعي الشخصي هو معرض أعمالي بالعربية والإنجليزية. صمّمته على Figma، ثم بنيته بمساعدة Claude، ونشرته على نطاقي.",
+  facts: [
+    ["دوري", "التصميم، وتوجيه البناء ومراجعته"],
+    ["التصميم", "Figma"],
+    ["البناء", "Claude · Astro"],
+    ["النشر", "GitHub · Vercel"],
+  ],
+  problem: {
+    eyebrow: "01 — المشكلة",
+    title: "ملف PDF لا يتحدّث بعد إرساله",
+    lead: "أردت أن يرى العميل أحدث مشاريعي دائماً. مع ملف PDF، كل تحديث يعني نسخة جديدة ورسالة جديدة. أما الرابط فيبقى كما هو، والصفحة وراءه تتحدّث.",
+    pdf: { title: "مع ملف PDF", points: ["كل تحديث يعني ملفاً جديداً.", "النسخة القديمة تبقى عند من استلمها."] },
+    link: { title: "مع الرابط", points: ["أحدّث الصفحة مرة واحدة.", "الرابط الذي عند العميل يفتح آخر نسخة."] },
+  },
+  build: {
+    eyebrow: "02 — كيف بُني",
+    title: "ثلاث خطوات، ولا نشر قبل المعاينة",
+    steps: [
+      { media: "04-design", title: "صمّمت", text: "كل صفحة بلغتين وثلاثة مقاسات، فاتح وداكن، من مكوّنات ونظام ألوان وخطوط واحد." },
+      { media: "05-build", title: "بنيت", text: "يتحوّل التصميم إلى كود بمساعدة Claude، على إطار Astro: صفحات ثابتة وملف JavaScript واحد." },
+      { media: "06-publish", title: "نشرت", text: "كل تعديل يفتح على رابط معاينة أراجعه أولاً. وبعد موافقتي فقط ينشره Vercel." },
+    ],
+  },
+  themes: {
+    eyebrow: "03 — المظهر",
+    title: "فاتح أو داكن، حسب جهاز الزائر",
+    lead: "يتبع الموقع إعداد الجهاز تلقائياً. كل لون في التصميم له قيمتان، فتتبدّل الصفحة كلها بلا زر إضافي.",
+  },
+  decision: {
+    eyebrow: "04 — قرار مهم",
+    title: "العربية ليست ترجمة",
+    lead: "ينعكس اتجاه الصفحة كله: القائمة، والأسهم، وترتيب البطاقات. وتنسيق واحد في الكود يخدم اللغتين.",
+    scope: [
+      ["ما بُني", "موقع ثابت، بالعربية والإنجليزية."],
+      ["ما لم يُبنَ", "لا نظام خلفي ولا قاعدة بيانات. الموقع لا يحتاجهما."],
+    ],
+  },
+  current: {
+    eyebrow: "05 — كيف يبقى محدّثاً",
+    title: "كل تحديث له طريق واضح",
+    lead: "الرابط يفيد فقط إذا بقي ما وراءه حديثاً. لذلك صمّمت طريقة التحديث مع الموقع نفسه.",
+    items: [
+      ["كل شيء مكوّن", "أصمّم البطاقة أو الزر مرة واحدة، وتعديل واحد يصل إلى كل الصفحات."],
+      ["نسخة جديدة بجانب القديمة", "لا أعدّل فوق الصفحة المعتمدة. أصمّم النسخة الجديدة بجانبها، وأقارن، ثم أعتمد."],
+      ["سجل لكل تعديل", "أسجّل ما تغيّر وأين، فيعرف من يبني الصفحة ما الذي يحدّثه بالضبط."],
+      ["مشروع جديد، صفحة جديدة", "لكل مشروع صفحته ورابطه، فأرسل للعميل ما يهمّه مباشرة."],
+    ],
+  },
+  ctaTitle: "صفحتك التالية، مصمّمة ومبرمجة.",
+  ctaText: "أصمّمها، وبعد موافقتك أسلّمك ملفها مبرمجاً.",
+  alts: {
+    "01-hero": "الصفحة الرئيسية بالوضعين الفاتح والداكن على الكمبيوتر، وأمامها نسخة الموبايل",
+    "02-pdf": "ثلاث صفحات PDF من معرض الأعمال فوق بعضها، كل واحدة نسخة أقدم",
+    "03-link": "صفحة المشاريع تحت عنوان واحد: abdulazizabudhair.com",
+    "04-design": "تصميم الصفحة الرئيسية على Figma، إطار الموبايل وإطار الكمبيوتر جنباً إلى جنب",
+    "05-build": "بنية الصفحة في HTML: المحتوى الرئيسي، ثم أقسام الأعمال والمنهجية والنبذة",
+    "06-publish": "الصفحة الرئيسية بعد نشرها، وفوقها علامة صح",
+    "07-light-dark": "صفحة رئيسية واحدة مقسومة نصفين، داكن وفاتح",
+    "08-arabic": "الصفحة الرئيسية بالعربية، من اليمين إلى اليسار",
+    "09-english": "الصفحة الرئيسية بالإنجليزية، من اليسار إلى اليمين",
+  },
+};
+
+const c = ar ? arCopy : en;
+
+type Size = [number, number];
+// 1x sizes per breakpoint (desktop, tablet, mobile).
+const half: Size[] = [[588, 392], [704, 469], [358, 239]];
+const third: Size[] = [[384, 256], [704, 469], [358, 239]];
+const sizes: Record<string, Size[]> = {
+  "01-hero": [[1200, 660], [704, 387], [358, 352]],
+  "02-pdf": half,
+  "03-link": half,
+  "04-design": third,
+  "05-build": third,
+  "06-publish": third,
+  "07-light-dark": [[1200, 680], [704, 399], [358, 360]],
+  "08-arabic": half,
+  "09-english": half,
+};
+const m = (name: string) => {
+  const [desktop, tablet, mobile] = sizes[name];
+  // 08 and 09 show one language each, so both pages use the same file.
+  const rtl = ar && name !== "08-arabic" && name !== "09-english";
+  return { project: "portfolio", name, desktop, tablet, mobile, rtl, alt: c.alts[name] };
+};
+
+const path = `${workPath[lang]}/portfolio`;
+const alternate = `${workPath[ar ? "en" : "ar"]}/portfolio`;
+const ogImage = ar ? "og-portfolio-ar.jpg" : "og-portfolio.jpg";
+const site = Astro.site!.origin;
+const person = { "@type": "Person", "name": t.name, "url": site + homePath[lang] };
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": `${c.name} — ${c.h1}`,
+    "description": c.description,
+    "url": site + path,
+    "image": `${site}/assets/img/${ogImage}`,
+    "author": person,
+    "creator": person,
+    "genre": ar ? "معرض أعمال" : "Portfolio",
+    "inLanguage": lang,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "الرئيسية" : "Home", "item": site + homePath[lang] },
+      { "@type": "ListItem", "position": 2, "name": t.selectedWork, "item": site + workPath[lang] },
+      { "@type": "ListItem", "position": 3, "name": c.name, "item": site + path },
+    ],
+  },
+];
+---
+<Layout title={c.title} description={c.description} path={path} alternate={alternate} lang={lang} ogType="article" ogImage={ogImage} jsonLd={jsonLd} study>
+<article class="study pf" aria-labelledby="case-title">
+  <header class="pf-hero">
+    <div class="container">
+      <div class="pf-hero__intro">
+        <a class="text-link" href={workPath[lang]}><span aria-hidden="true">{t.arrowBack}</span> {t.selectedWork}</a>
+        <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>{c.eyebrow}</p>
+        <h1 class="study-head__title" id="case-title">{c.h1}</h1>
+        <p class="pf-hero__lead">{c.lead}</p>
+        <a class="btn btn--primary btn--xl" href="#contact">{t.letsTalkCta}</a>
+      </div>
+      <dl class="pf-facts">
+        {c.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <StudyMedia {...m("01-hero")} eager />
+    </div>
+  </header>
+
+  <section class="study-section study-section--card" aria-labelledby="problem-title">
+    <div class="container">
+      <StudyHead eyebrow={c.problem.eyebrow} line1={c.problem.title} lead={c.problem.lead} id="problem-title" />
+      <div class="study-pair pf-compare">
+        <div>
+          <StudyMedia {...m("02-pdf")} />
+          <h3>{c.problem.pdf.title}</h3>
+          <ul>
+            {c.problem.pdf.points.map((point) => (
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>{point}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <StudyMedia {...m("03-link")} />
+          <h3>{c.problem.link.title}</h3>
+          <ul>
+            {c.problem.link.points.map((point) => (
+              <li><svg class="pf-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{point}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section pf-build theme-inverse" aria-labelledby="build-title">
+    <div class="container">
+      <StudyHead eyebrow={c.build.eyebrow} line1={c.build.title} id="build-title" />
+      <ol class="pf-steps">
+        {c.build.steps.map((step, i) => (
+          <li class="pf-step">
+            <StudyMedia {...m(step.media)} />
+            <span class="pf-step__num" aria-hidden="true">{`0${i + 1}`}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="study-section" aria-labelledby="themes-title">
+    <div class="container">
+      <StudyHead eyebrow={c.themes.eyebrow} line1={c.themes.title} lead={c.themes.lead} id="themes-title" />
+      <StudyMedia {...m("07-light-dark")} />
+    </div>
+  </section>
+
+  <section class="study-section study-section--card" aria-labelledby="decision-title">
+    <div class="container">
+      <StudyHead eyebrow={c.decision.eyebrow} line1={c.decision.title} lead={c.decision.lead} id="decision-title" />
+      {/* The page's own language comes first. */}
+      <div class="study-pair pf-directions">
+        <StudyMedia {...m(ar ? "08-arabic" : "09-english")} />
+        <StudyMedia {...m(ar ? "09-english" : "08-arabic")} />
+      </div>
+      <dl class="pf-scope">
+        {c.decision.scope.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="study-section" aria-labelledby="current-title">
+    <div class="container">
+      <StudyHead eyebrow={c.current.eyebrow} line1={c.current.title} lead={c.current.lead} id="current-title" />
+      <ol class="study-decisions-row pf-decisions">
+        {c.current.items.map(([title, text], i) => (
+          <li>
+            <span class="study-decisions-row__num" aria-hidden="true">{`0${i + 1}`}</span>
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <StudyCta lang={lang} title={c.ctaTitle} text={c.ctaText} />
+  <StudyNext current="portfolio" lang={lang} />
+</article>
+</Layout>

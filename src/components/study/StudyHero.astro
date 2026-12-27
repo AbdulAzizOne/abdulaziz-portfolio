@@ -1,5 +1,5 @@
 ---
-import { type Lang, ui } from "../../i18n/ui";
+import { type Lang, ui, workPath } from "../../i18n/ui";
 
 /** `lines`: extra lines under the value, in the same style (Figma: one text with line breaks). */
 interface Fact { label: string; value: string; status?: boolean; lines?: string[] }
@@ -18,12 +18,11 @@ interface Props {
 }
 const { lang = "en", project, eyebrow, title, subtitle, lead, facts, coverAlt, stackFacts = false } = Astro.props;
 const t = ui[lang];
-const home = lang === "ar" ? "/ar#work" : "/#work";
 const c = (bp: string, dark = false) => `/assets/covers/${project}-${bp}${dark ? "-dark" : ""}.webp`;
 ---
 <header class="study-hero">
   <div class="container study-hero__inner">
-    <a class="study-hero__back text-link" href={home}><span aria-hidden="true">{lang === "ar" ? "→" : "←"}</span> {t.allWork}</a>
+    <a class="study-hero__back text-link" href={workPath[lang]}><span aria-hidden="true">{t.arrowBack}</span> {t.allWork}</a>
     <p class="study-hero__eyebrow">{eyebrow}</p>
     <h1 class="study-hero__title" id="case-title">{title}</h1>
     <p class="study-hero__subtitle">{subtitle}</p>

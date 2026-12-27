@@ -13,9 +13,11 @@ interface Props {
   alt: string;
   /** Use the Arabic-order (-rtl) files. */
   rtl?: boolean;
+  /** Above the fold: load at once instead of lazily. */
+  eager?: boolean;
   class?: string;
 }
-const { project, name, desktop, tablet, mobile, alt, rtl = false, class: className } = Astro.props;
+const { project, name, desktop, tablet, mobile, alt, rtl = false, eager = false, class: className } = Astro.props;
 const f = (bp: string, dark = false) =>
   `/assets/case-study/${project}/${name}-${bp}${dark ? "-dark" : ""}${rtl ? "-rtl" : ""}.webp`;
 ---
@@ -25,5 +27,5 @@ const f = (bp: string, dark = false) =>
   <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset={`${f("tablet", true)} 2x`} width={tablet[0]} height={tablet[1]}>
   <source media="(min-width: 768px)" srcset={`${f("tablet")} 2x`} width={tablet[0]} height={tablet[1]}>
   <source media="(prefers-color-scheme: dark)" srcset={`${f("mobile", true)} 3x`} width={mobile[0]} height={mobile[1]}>
-  <img src={f("mobile")} srcset={`${f("mobile")} 3x`} width={mobile[0]} height={mobile[1]} loading="lazy" decoding="async" alt={alt}>
+  <img src={f("mobile")} srcset={`${f("mobile")} 3x`} width={mobile[0]} height={mobile[1]} loading={eager ? undefined : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" alt={alt}>
 </picture>

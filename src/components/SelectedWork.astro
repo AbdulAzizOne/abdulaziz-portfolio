@@ -1,0 +1,73 @@
+---
+/* Selected Work (/work and /ar/work): every project, in both languages. */
+import Layout from "../layouts/Layout.astro";
+import Eyebrow from "./Eyebrow.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { caseHref, portfolio, projects } from "../data/projects";
+import { type Lang, homePath, ui, workPath } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const ar = lang === "ar";
+const path = workPath[lang];
+const seo = ar
+  ? {
+      title: "أعمال مختارة — عبدالعزيز أبو ضهير",
+      description: "دراسات حالة في تصميم المنتجات من عبدالعزيز أبو ضهير: مساعد ذكي، ورعاية صحية، وتجارة إلكترونية، وسفر، وجمع تبرعات. المشكلة والقرارات وراء كل مشروع.",
+    }
+  : {
+      title: "Selected Work — Abdulaziz Abu Dhair",
+      description: "Product design case studies by Abdulaziz Abu Dhair: an AI assistant, healthcare, e-commerce, travel and fundraising. The problem and the decisions behind each one.",
+    };
+const ogImage = ar ? "og-work-ar.jpg" : "og-work.jpg";
+const site = Astro.site!.origin;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": t.selectedWork,
+    "description": seo.description,
+    "url": site + path,
+    "image": `${site}/assets/img/${ogImage}`,
+    "author": { "@type": "Person", "@id": `${site}/#person`, "name": t.name, "url": site + homePath[lang] },
+    "inLanguage": lang,
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [...projects, portfolio].map((p, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": (ar && p.ar?.title) || p.title,
+        "url": site + caseHref(p, lang),
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "الرئيسية" : "Home", "item": site + homePath[lang] },
+      { "@type": "ListItem", "position": 2, "name": t.selectedWork, "item": site + path },
+    ],
+  },
+];
+---
+<Layout title={seo.title} description={seo.description} path={path} alternate={workPath[ar ? "en" : "ar"]} lang={lang} ogImage={ogImage} jsonLd={jsonLd} work>
+<header class="work-hero">
+  <div class="container work-hero__inner">
+    <Eyebrow label={t.selectedWorkEyebrow} rtl={ar} />
+    <h1 class="hero__title">{t.selectedWork}</h1>
+    <p class="hero__lead">{t.selectedWorkText}</p>
+  </div>
+</header>
+<section class="work work--page" aria-label={t.selectedWork}>
+  <div class="container">
+    <ol class="work__grid work__grid--two">
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} lang={lang} heading="h2" stacked />)}
+      <ProjectCard project={portfolio} index={1} lang={lang} heading="h2" tag={t.builtTag} />
+    </ol>
+  </div>
+</section>
+</Layout>

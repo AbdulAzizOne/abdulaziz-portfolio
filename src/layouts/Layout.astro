@@ -18,6 +18,8 @@ interface Props {
   home?: boolean;
   /** Case study (Figma v3 template): 1200 container and system dark theme. */
   study?: boolean;
+  /** Selected Work page (/work): the case-study look, with "Work" as the current page. */
+  work?: boolean;
   /** Error pages: no header/footer, not indexed. */
   bare?: boolean;
   /** Draft pages (preview builds only): keep out of search engines. */
@@ -37,12 +39,14 @@ const {
   jsonLd,
   home = false,
   study = false,
+  work = false,
   bare = false,
   noindex = false,
   lang = "en",
   alternate,
 } = Astro.props;
 
+const autoTheme = home || study || work;
 const site = Astro.site!.origin;
 const url = site + path;
 const image = `${site}/assets/img/${ogImage}`;
@@ -53,8 +57,8 @@ const switchHref = alternate ?? homePath[other];
 const pair = alternate ? { [lang]: path, [other]: alternate } as Record<Lang, string> : undefined;
 ---
 <!doctype html>
-{/* Dark theme follows the system setting on the home and case-study pages. */}
-<html lang={lang} dir={dir[lang]} data-theme={home || study ? "auto" : undefined}>
+{/* Dark theme follows the system setting on the home, Selected Work and case-study pages. */}
+<html lang={lang} dir={dir[lang]} data-theme={autoTheme ? "auto" : undefined}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,7 +71,7 @@ const pair = alternate ? { [lang]: path, [other]: alternate } as Record<Lang, st
       {noindex && <meta name="robots" content="noindex">}
       <meta name="author" content={t.name}>
       <meta name="google-site-verification" content="-nG1wKJtrmgK22AbvAJdpewyquqKT23dPthQsD787BU">
-      {home || study ? (
+      {autoTheme ? (
         <>
           <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
           <meta name="theme-color" content="#0e1411" media="(prefers-color-scheme: dark)">
@@ -122,13 +126,13 @@ const pair = alternate ? { [lang]: path, [other]: alternate } as Record<Lang, st
   <script is:inline defer src="/_vercel/insights/script.js"></script>
   {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)} />}
 </head>
-<body id={bare ? undefined : "top"} class={home ? "page-home" : study ? "page-home page-study" : undefined}>
+<body id={bare ? undefined : "top"} class={home || work ? "page-home" : study ? "page-home page-study" : undefined}>
   {bare ? (
     <slot />
   ) : (
     <>
       <a class="skip-link" href="#main">{t.skipLink}</a>
-      <Header home={home} lang={lang} switchHref={switchHref} />
+      <Header home={home} lang={lang} switchHref={switchHref} workCurrent={work ? "page" : study ? "true" : undefined} />
       <main id="main">
         <slot />
       </main>

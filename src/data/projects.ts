@@ -65,7 +65,7 @@ export const caseHref = (project: Project, lang: "en" | "ar" = "en") =>
 export const showDrafts =
   process.env.RADX_BUSINESS_LIVE === "1" || process.env.VERCEL_ENV !== "production";
 
-/** Every case study, in home-page order, drafts included. */
+/** Every case study, in display order, drafts included. */
 const allProjects: Project[] = [
   {
     id: "radx",
@@ -376,5 +376,42 @@ const allProjects: Project[] = [
   }
 ];
 
-/** Home-page case studies, in display order (numbered 01, 02, … from this order). */
+/** Every case study, in display order (Selected Work, and "next case study"). */
 export const projects: Project[] = allProjects.filter((p) => showDrafts || !p.draft);
+
+/** The home page shows the first four; the rest are on Selected Work. */
+export const homeProjects: Project[] = projects.slice(0, 4);
+
+/** This website: designed and built. It has its own home section and closes
+    Selected Work, so it is not in `projects`: the case studies' "next" loop
+    goes from the last one back to RADX, and so does this one. */
+export const portfolio: Project = {
+  id: "portfolio",
+  page: "portfolio",
+  homeLayout: "card",
+  tileBg: "var(--cover-frame)",
+  eyebrow: "Portfolio · English & Arabic · Live",
+  title: "My Website",
+  subtitle: "One link that stays current, not a new PDF every time",
+  summary: "Designed in Figma, then built with Claude. You’re browsing it now.",
+  decision: "Designed in Figma, then built with Claude. You’re browsing it now.",
+  role: "Design, build direction and review",
+  outcome: "Live on its own domain",
+  layout: "wide",
+  coverRtl: true,
+  coverAlt: "The portfolio homepage in a browser, with the mobile version beside it",
+  ar: {
+    page: true,
+    title: "موقعي الشخصي",
+    eyebrow: "معرض أعمال · عربي وإنجليزي · منشور",
+    subtitle: "رابط واحد يتحدّث، بدل ملف PDF جديد كل مرة",
+    summary: "صمّمته على Figma، ثم بنيته بمساعدة Claude. تتصفّحه الآن.",
+    decision: "صمّمته على Figma، ثم بنيته بمساعدة Claude. تتصفّحه الآن.",
+    role: "التصميم، وتوجيه البناء ومراجعته",
+    outcome: "منشور على رابطه",
+    alts: [],
+    cardAlts: ["الصفحة الرئيسية للموقع في المتصفح، وبجانبها نسخة الموبايل"]
+  },
+  images: [],
+  cardImages: []
+};

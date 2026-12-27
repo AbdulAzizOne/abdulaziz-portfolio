@@ -153,8 +153,8 @@ const en = {
     ["What I learned · Delete first", "The biggest win was a deletion: from a verification code and a business search to one field for the website link. And every step moved to its moment, like the license that comes when joining, not at the check.", false],
     ["What I learned · Fewer questions", "I proposed best-practice defaults for approval instead of open questions, so questions were settled faster.", false],
   ] as [string, string, boolean][],
-  ctaTitle: "Building a B2B platform that has to earn trust?",
-  ctaText: "Tell me who it serves and where trust breaks today.",
+  ctaTitle: "A B2B platform has to earn trust first.",
+  ctaText: "Tell me who your platform serves, and where trust breaks today.",
 };
 
 const arCopy: typeof en = {
@@ -277,8 +277,8 @@ const arCopy: typeof en = {
     ["ما تعلّمته · الحذف أولاً", "أكبر مكسب كان حذفاً: من رمز تحقق وبحث عن النشاط إلى خانة واحدة لرابط الموقع. وكل خطوة أُجّلت إلى وقتها، مثل الرخصة التي تأتي عند الانضمام لا عند الفحص.", false],
     ["ما تعلّمته · أسئلة أقل", "عرضت قرارات افتراضية بأفضل الممارسات للاعتماد بدل الأسئلة المفتوحة، فصارت الأسئلة تُحسم أسرع.", false],
   ],
-  ctaTitle: "تبني منصة للشركات تحتاج أن تكسب الثقة؟",
-  ctaText: "أخبرني لمن تخدم وأين تنكسر الثقة اليوم.",
+  ctaTitle: "منصة الشركات تكسب الثقة أولاً.",
+  ctaText: "أخبرني من تخدم منصتك، وأين تنكسر الثقة اليوم.",
 };
 
 const c = ar ? arCopy : en;
@@ -303,7 +303,7 @@ const jsonLd = [
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": ar ? "الرئيسية" : "Home", "item": ar ? `${site}/ar` : `${site}/` },
-      { "@type": "ListItem", "position": 2, "name": ar ? "أعمالي" : "Work", "item": ar ? `${site}/ar#work` : `${site}/#work` },
+      { "@type": "ListItem", "position": 2, "name": ar ? "أعمال مختارة" : "Selected Work", "item": ar ? `${site}/ar/work` : `${site}/work` },
       { "@type": "ListItem", "position": 3, "name": "RADX Business", "item": `${site}${path}` },
     ],
   },

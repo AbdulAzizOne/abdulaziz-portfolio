@@ -7,7 +7,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/ar", "destination": "/ar.html" }
+    { "source": "/ar", "destination": "/ar.html" },
+    { "source": "/work", "destination": "/work.html" },
+    { "source": "/ar/work", "destination": "/ar/work.html" }
   ],
   "headers": [
     {
@@ -130,6 +132,16 @@
     {
       "source": "/work/vbooking-turbo-suite",
       "destination": "/work/booking-platform",
+      "permanent": true
+    },
+    {
+      "source": "/ar/work/vbooking-community",
+      "destination": "/ar/work/booking-platform",
+      "permanent": true
+    },
+    {
+      "source": "/ar/work/vbooking-turbo-suite",
+      "destination": "/ar/work/booking-platform",
       "permanent": true
     },
     {

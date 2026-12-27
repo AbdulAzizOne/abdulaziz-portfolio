@@ -7,9 +7,15 @@ interface Props {
   /** 1-based position: odd rows put the text first, even rows the cover first. */
   index: number;
   lang?: Lang;
+  /** Selected Work: a column with the title on top, instead of the side-by-side row. */
+  stacked?: boolean;
+  /** Small label over the cover. */
+  tag?: string;
+  /** Heading level of the title, to follow the page outline. */
+  heading?: "h2" | "h3";
 }
 
-const { project, index, lang = "en" } = Astro.props;
+const { project, index, lang = "en", stacked = false, tag, heading: Heading = "h3" } = Astro.props;
 const t = ui[lang];
 // Arabic text where it exists.
 const tr = lang === "ar" ? project.ar : undefined;
@@ -18,7 +24,7 @@ const alt = tr?.cardAlts?.[0] ?? project.cardImages[0]?.alt ?? project.coverAlt 
 const href = caseHref(project, lang);
 // Arabic card pointing at the English case study: say so, and mark the link.
 const toEnglish = lang === "ar" && !project.ar?.page;
-const mediaFirst = index % 2 === 0;
+const mediaFirst = !stacked && index % 2 === 0;
 
 // Figma "Cover / <Project>": one flattened image per breakpoint and theme,
 // exported at 2x (desktop, tablet) or 3x (mobile) and shown at its 1x size.
@@ -27,9 +33,9 @@ const rtl = lang === "ar" && project.coverRtl ? "-rtl" : "";
 const cover = (bp: string, dark = false) => `/assets/covers/${project.coverName ?? project.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
 const dark = "(prefers-color-scheme: dark)";
 ---
-<li class:list={["work-card", { "work-card--media-first": mediaFirst }]} id={project.id}>
+<li class:list={["work-card", { "work-card--media-first": mediaFirst, "work-card--stacked": stacked }]} id={project.id}>
   <a class="work-card__link reveal" href={href} hreflang={toEnglish ? "en" : undefined}>
-    <h3 class="work-card__title">{text.title}</h3>
+    <Heading class="work-card__title">{text.title}</Heading>
     <div class="work-card__media">
       <picture>
         <source media={`${dark} and (min-width: 1024px)`} srcset={`${cover("desktop", true)} 2x`} width="588" height="391">
@@ -39,6 +45,7 @@ const dark = "(prefers-color-scheme: dark)";
         <source media={dark} srcset={`${cover("mobile", true)} 3x`} width="358" height="238">
         <img src={cover("mobile")} srcset={`${cover("mobile")} 3x`} width="358" height="238" loading="lazy" decoding="async" alt={alt}>
       </picture>
+      {tag && <span class="work-card__tag">{tag}</span>}
     </div>
     <div class="work-card__info">
       <div class="work-card__text">
