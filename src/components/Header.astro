@@ -1,5 +1,5 @@
 ---
-import { type Lang, homePath, ui } from "../i18n/ui";
+import { type Lang, homePath, ui, workPath } from "../i18n/ui";
 
 interface Props {
   /** On the home page, section links stay in-page anchors. */
@@ -7,8 +7,10 @@ interface Props {
   lang?: Lang;
   /** The same page in the other language, or that language's home. */
   switchHref: string;
+  /** Marks "Work" as active: "page" on Selected Work, "true" on case studies. */
+  workCurrent?: "page" | "true";
 }
-const { home = false, lang = "en", switchHref } = Astro.props;
+const { home = false, lang = "en", switchHref, workCurrent } = Astro.props;
 const t = ui[lang];
 const other = lang === "en" ? "ar" : "en";
 const homeHref = homePath[lang];
@@ -25,7 +27,7 @@ const section = (id: string) => (home ? `#${id}` : `${homeHref}#${id}`);
     </button>
     <nav class="nav" id="site-nav" aria-label={lang === "ar" ? "القائمة الرئيسية" : "Main"}>
       <ul class="nav__list">
-        <li><a class="nav__link" href={section("work")}>{t.navWork}</a></li>
+        <li><a class="nav__link" href={workPath[lang]} aria-current={workCurrent}>{t.navWork}</a></li>
         <li><a class="nav__link" href={section("process")}>{t.navApproach}</a></li>
         <li><a class="nav__link" href={section("about")}>{t.navAbout}</a></li>
         <li><a class="nav__link" href={section("testimonials")}>{t.navTestimonials}</a></li>

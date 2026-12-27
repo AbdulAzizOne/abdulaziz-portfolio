@@ -3,11 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import LogoMarquee from "../components/LogoMarquee.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import MoreWork from "../components/MoreWork.astro";
+import BuiltWork from "../components/BuiltWork.astro";
 import Process from "../components/Process.astro";
 import About from "../components/About.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Eyebrow from "../components/Eyebrow.astro";
-import { projects } from "../data/projects";
+import { homeProjects } from "../data/projects";
 import { ui } from "../i18n/ui";
 
 const t = ui.en;
@@ -51,14 +53,17 @@ const jsonLd = {
   <span id="case-studies" aria-hidden="true"></span>{/* old links to /#case-studies */}
   <div class="container">
     <div class="work__head reveal">
-      <Eyebrow label={t.workEyebrow(projects.length)} />
-      <h2 class="work__title" id="work-title">{t.workTitle(projects.length)}</h2>
+      <Eyebrow label={t.workEyebrow} />
+      <h2 class="work__title" id="work-title">{t.workTitle}</h2>
     </div>
     <ol class="work__grid">
-      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+      {homeProjects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
     </ol>
+    <MoreWork />
   </div>
 </section>
+
+<BuiltWork />
 
 <Process />
 <About />

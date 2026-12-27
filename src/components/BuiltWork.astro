@@ -1,0 +1,32 @@
+---
+/* Pages that were designed and built: this website, then the service itself. */
+import Eyebrow from "./Eyebrow.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { portfolio } from "../data/projects";
+import { type Lang, ui } from "../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = "en" } = Astro.props;
+const t = ui[lang];
+---
+<section class="built" id="built" aria-labelledby="built-title">
+  <div class="container">
+    <div class="built__head reveal">
+      <Eyebrow label={t.builtEyebrow} rtl={lang === "ar"} />
+      <h2 class="work__title" id="built-title">{t.builtTitle}</h2>
+      <p class="built__text">{t.builtText}</p>
+    </div>
+    <ul class="work__grid">
+      <ProjectCard project={portfolio} index={1} lang={lang} />
+    </ul>
+    <div class="service reveal">
+      <div class="service__text">
+        <h3>{t.serviceTitle}</h3>
+        <p>{t.serviceText}</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#contact">{t.letsTalkCta}</a>
+    </div>
+  </div>
+</section>

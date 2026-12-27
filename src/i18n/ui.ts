@@ -4,6 +4,9 @@ export type Lang = "en" | "ar";
 /** Home page of each language. */
 export const homePath: Record<Lang, string> = { en: "/", ar: "/ar" };
 
+/** Selected Work page (every project) of each language. */
+export const workPath: Record<Lang, string> = { en: "/work", ar: "/ar/work" };
+
 /** Text direction of each language. */
 export const dir: Record<Lang, "ltr" | "rtl"> = { en: "ltr", ar: "rtl" };
 
@@ -20,7 +23,7 @@ export const ui = {
     heroTitle2: ".",
     heroLead: "Senior product designer helping startups and product teams turn complex problems into digital products people actually want to use, from discovery to developer handoff.",
     heroCta1: "View selected work",
-    heroCta2: "Discuss your project",
+    heroCta2: "Let’s talk",
     heroStat1Title: "15+ years",
     heroStat1Sub: "Designing digital products",
     heroStat2Title: "Global clients",
@@ -40,8 +43,7 @@ export const ui = {
     switchLabel: "العربية",
     switchAria: "العربية: اقرأ الموقع بالعربية",
     contact: "Contact",
-    contactTitle: "Have a product to design? ",
-    contactTitleHighlight: "Let’s talk.",
+    contactTitle: "Let’s talk about your product.",
     contactText: "I work with startups and product teams on new products and redesigns. Send a short note on what you’re building, your timeline and the kind of support you need.",
     contactEmail: "Email me",
     copyEmail: "Copy email",
@@ -76,9 +78,19 @@ export const ui = {
     arrowBack: "←",
     /** Arrow that points "forward" in the reading direction. */
     arrow: "→",
-    /** n = number of case studies on the home page (5 live, 6 with RADX Business). */
-    workEyebrow: (n: number) => `SELECTED WORK / 01–${String(n).padStart(2, "0")}`,
-    workTitle: (n: number) => `The decisions behind ${n === 6 ? "six" : "five"} products.`,
+    workEyebrow: "SELECTED WORK",
+    workTitle: "The decisions behind real products.",
+    moreWork: "More work",
+    builtEyebrow: "DESIGNED AND BUILT PAGES",
+    builtTitle: "Design that ships.",
+    builtText: "I design the page in Figma, then build it with AI. The first example is the site you’re on now.",
+    /** Tag over the cover of projects that were designed and built. */
+    builtTag: "Designed & built",
+    serviceTitle: "Your next page, designed and built.",
+    serviceText: "I design the interface. Once you approve it, you get the page coded and ready to publish.",
+    selectedWork: "Selected Work",
+    selectedWorkEyebrow: "WORK",
+    selectedWorkText: "Each project has a case study that explains the problem and the decisions behind it.",
     clientsLabel: "TEAMS I’VE DESIGNED FOR",
     clientsNda: "Several global engagements remain under NDA.",
     workIntro: "Real work with real users — from an AI assistant that acts on your behalf and a system clinics run their whole day on, to a donation app live at real events and an online store for Palestinian heritage goods.",
@@ -139,7 +151,7 @@ export const ui = {
     heroTitle2: ".",
     heroLead: "مصمم منتجات أول أساعد الشركات الناشئة وفرق المنتجات على تحويل المشكلات المعقّدة إلى منتجات رقمية يرغب الناس فعلاً في استخدامها — من مرحلة الاستكشاف حتى التسليم للمطوّرين.",
     heroCta1: "شاهد أبرز الأعمال",
-    heroCta2: "ناقش مشروعك",
+    heroCta2: "لنتحدث",
     heroStat1Title: "أكثر من 15 عاماً",
     heroStat1Sub: "في تصميم المنتجات الرقمية",
     heroStat2Title: "عملاء حول العالم",
@@ -158,8 +170,7 @@ export const ui = {
     switchLabel: "English",
     switchAria: "English: read the site in English",
     contact: "تواصل معي",
-    contactTitle: "لديك منتج تريد تصميمه؟ ",
-    contactTitleHighlight: "لنتحدث.",
+    contactTitle: "لنتحدث عن منتجك.",
     contactText: "أعمل مع الشركات الناشئة وفرق المنتجات على منتجات جديدة وعلى إعادة التصميم — من مسار واحد إلى النظام كاملاً. أخبرني ماذا تبني.",
     contactEmail: "راسلني بالبريد",
     copyEmail: "انسخ البريد",
@@ -191,8 +202,18 @@ export const ui = {
     backToWork: "العودة إلى الأعمال",
     arrowBack: "→",
     arrow: "←",
-    workEyebrow: (n: number) => `أبرز الأعمال / 01–${String(n).padStart(2, "0")}`,
-    workTitle: (n: number) => `القرارات وراء ${n === 6 ? "ستة" : "خمسة"} منتجات.`,
+    workEyebrow: "أبرز الأعمال",
+    workTitle: "القرارات وراء منتجات حقيقية.",
+    moreWork: "المزيد من الأعمال",
+    builtEyebrow: "صفحات مصمّمة ومبرمجة",
+    builtTitle: "لا أتوقّف عند التصميم.",
+    builtText: "أصمّم الصفحة على Figma، ثم أبنيها بمساعدة الذكاء الاصطناعي. أول مثال هو الموقع الذي تتصفّحه الآن.",
+    builtTag: "مصمّم ومبرمج",
+    serviceTitle: "صفحتك التالية، مصمّمة ومبرمجة.",
+    serviceText: "أصمّم الواجهة، وبعد موافقتك أسلّمك الصفحة مبرمجة وجاهزة للرفع.",
+    selectedWork: "أعمال مختارة",
+    selectedWorkEyebrow: "الأعمال",
+    selectedWorkText: "لكل مشروع هنا دراسة حالة تشرح المشكلة والقرارات وراءه.",
     clientsLabel: "فرق صمّمت لها",
     clientsNda: "عدد من المشاريع العالمية ما زال خاضعاً لاتفاقيات عدم الإفصاح (NDA).",
     workIntro: "أعمال حقيقية لمستخدمين حقيقيين — من مساعد ذكي يتصرف نيابةً عنك، ونظام تعتمد عليه عيادات طوال يومها، إلى تطبيق تبرعات يعمل في فعاليات حقيقية ومتجر إلكتروني للمنتجات التراثية الفلسطينية.",

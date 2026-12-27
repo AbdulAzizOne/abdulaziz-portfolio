@@ -6,11 +6,12 @@ Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.c
 src/
   layouts/Layout.astro        <head> (SEO, Open Graph, JSON-LD), header, footer
   components/                 Header, Footer (with contact links), Testimonials, LogoMarquee, ProjectCard, NextProject
-  data/projects.ts            Home-page case-study cards (order = display order, numbered 01…)
+  data/projects.ts            Case-study cards (order = display order; the home page shows the first four)
   data/clients.ts             Client logos, one array per marquee row
   i18n/ui.ts                  Shared interface text (header, footer, cards) in English and Arabic
   pages/index.astro           Home
   pages/ar/index.astro        Arabic home (/ar)
+  pages/work.astro            Selected Work, every project (/work; Arabic at /ar/work)
   pages/work/*.astro          Case studies (/work/<slug>)
   pages/404.astro
   styles/global.css           Tailwind (theme + utilities) and the site's design tokens
