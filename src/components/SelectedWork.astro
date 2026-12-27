@@ -64,9 +64,9 @@ const jsonLd = [
 </header>
 <section class="work work--page" aria-label={t.selectedWork}>
   <div class="container">
-    <ol class="work__grid work__grid--two">
-      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} lang={lang} heading="h2" stacked />)}
-      <ProjectCard project={portfolio} index={1} lang={lang} heading="h2" tag={t.builtTag} />
+    <ol class="work__grid work__grid--page">
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} lang={lang} heading="h2" />)}
+      <ProjectCard project={portfolio} index={projects.length + 1} lang={lang} heading="h2" tag={t.builtTag} />
     </ol>
   </div>
 </section>

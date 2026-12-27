@@ -1114,29 +1114,22 @@ button { font: inherit; color: inherit; }
 .work-hero { padding-block: 96px 72px; }
 .work-hero__inner { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
 .work-hero .hero__lead { max-width: 700px; margin-top: 0; }
-/* Two columns; My Website closes the page as a full-width row. */
-.work__grid--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; margin-top: 0; }
-.work__grid--two > .work-card:not(.work-card--stacked) { grid-column: 1 / -1; }
-.work-card--stacked .work-card__link {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: none;
-  grid-template-areas: "title" "media" "info";
-}
-.work-card--stacked .work-card__media { max-width: none; margin-bottom: 24px; border-radius: 8px; }
+/* The homepage rows on desktop; tablet and phone keep a tighter single column. */
+.work__grid--page { margin-top: 0; }
 @media (max-width: 1023px) {
   .work-hero { padding-block: 64px 40px; }
   .work--page { padding-block: 24px 64px; }
-  .work__grid--two { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .work__grid--two .work-card__media { max-width: 704px; margin-bottom: 24px; }
+  .work__grid--page { gap: 48px; margin-top: 0; }
+  .work__grid--page .work-card__media { margin-bottom: 24px; }
+  .work__grid--page > :not(:last-child) .work-card__media { border-radius: 8px; }
 }
 @media (max-width: 767px) {
-  .work__grid--two { gap: 40px; }
-  .work__grid--two .work-card__title { margin-bottom: 24px; font-size: 1.5rem; }
-  .work__grid--two .work-card__media { max-width: 358px; border-radius: 8px; }
-  .work__grid--two .work-card__lede { font-size: 1.125rem; }
-  .work__grid--two .work-card__summary { font-size: 1rem; }
+  .work__grid--page { gap: 40px; }
+  .work__grid--page .work-card__title { margin-bottom: 24px; font-size: 1.5rem; }
+  .work__grid--page .work-card__media { border-radius: 8px; }
+  .work__grid--page .work-card__lede { font-size: 1.125rem; }
+  .work__grid--page .work-card__summary { font-size: 1rem; }
 }
-
 :root:lang(ar) .work-hero .hero__title { font-weight: 800; }
 
 /* ---------- Designed and built pages (Figma: Homepage — Final v8, "Built work") ---------- */
@@ -1166,6 +1159,7 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 767px) {
   .service { flex-direction: column; align-items: stretch; gap: 24px; padding: 24px; }
+  .service__text h3 { font-size: 1.125rem; }
 }
 :root:lang(ar) .service__text h3 { line-height: 1.5; }
 :root:lang(ar) :is(.built__text, .service__text p) { line-height: 1.8; }

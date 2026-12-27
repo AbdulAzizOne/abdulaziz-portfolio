@@ -7,15 +7,13 @@ interface Props {
   /** 1-based position: odd rows put the text first, even rows the cover first. */
   index: number;
   lang?: Lang;
-  /** Selected Work: a column with the title on top, instead of the side-by-side row. */
-  stacked?: boolean;
   /** Small label over the cover. */
   tag?: string;
   /** Heading level of the title, to follow the page outline. */
   heading?: "h2" | "h3";
 }
 
-const { project, index, lang = "en", stacked = false, tag, heading: Heading = "h3" } = Astro.props;
+const { project, index, lang = "en", tag, heading: Heading = "h3" } = Astro.props;
 const t = ui[lang];
 // Arabic text where it exists.
 const tr = lang === "ar" ? project.ar : undefined;
@@ -24,7 +22,7 @@ const alt = tr?.cardAlts?.[0] ?? project.cardImages[0]?.alt ?? project.coverAlt 
 const href = caseHref(project, lang);
 // Arabic card pointing at the English case study: say so, and mark the link.
 const toEnglish = lang === "ar" && !project.ar?.page;
-const mediaFirst = !stacked && index % 2 === 0;
+const mediaFirst = index % 2 === 0;
 
 // Figma "Cover / <Project>": one flattened image per breakpoint and theme,
 // exported at 2x (desktop, tablet) or 3x (mobile) and shown at its 1x size.
@@ -33,7 +31,7 @@ const rtl = lang === "ar" && project.coverRtl ? "-rtl" : "";
 const cover = (bp: string, dark = false) => `/assets/covers/${project.coverName ?? project.id}-${bp}${dark ? "-dark" : ""}${rtl}.webp`;
 const dark = "(prefers-color-scheme: dark)";
 ---
-<li class:list={["work-card", { "work-card--media-first": mediaFirst, "work-card--stacked": stacked }]} id={project.id}>
+<li class:list={["work-card", { "work-card--media-first": mediaFirst }]} id={project.id}>
   <a class="work-card__link reveal" href={href} hreflang={toEnglish ? "en" : undefined}>
     <Heading class="work-card__title">{text.title}</Heading>
     <div class="work-card__media">
