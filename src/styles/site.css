@@ -762,12 +762,12 @@ html.js .theme-compare { cursor: ew-resize; touch-action: pan-y pinch-zoom; user
 .study-stack { display: flex; flex-direction: column; gap: 48px; }
 .study-stack > .study-head { margin-bottom: 0; }
 
-/* Steps under a flow image (RADX). DOM order is step 1 → 4; the Arabic UI
-   reads right to left, so on desktop step 1 sits under the right-most phone. */
-.study-steps { display: flex; flex-direction: row-reverse; gap: 24px; width: 100%; margin: 0; padding: 0; list-style: none; }
+/* Steps under a flow image (RADX). DOM order is step 1 → 4 and the row
+   follows the page direction, like the image: English starts from the left,
+   Arabic (the -rtl image) from the right. */
+.study-steps { display: flex; gap: 24px; width: 100%; margin: 0; padding: 0; list-style: none; }
 .study-steps li { display: flex; flex: 0 1 282px; flex-direction: column; align-items: center; gap: 4px; font-size: 0.875rem; font-weight: 500; line-height: 1.4; text-align: center; color: var(--foreground); }
 .study-steps span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: normal; color: var(--gold-text); }
-.study-only-compact { display: none; }
 .study-pair--after { margin-top: 48px; }
 /* Rows of numbered facts (AL'ARD). */
 .study-facts { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
@@ -856,10 +856,7 @@ html.js .theme-compare { cursor: ew-resize; touch-action: pan-y pinch-zoom; user
   .study-group__captions { flex-direction: column; gap: 6px; max-width: 358px; padding: 0; text-align: start; }
   .study-group__captions--center { margin-inline: auto; }
   .study-group__captions > span { width: auto; }
-  .study-steps { flex-direction: row; flex-wrap: wrap; gap: 16px 24px; }
-  .study-steps li { flex: 0 0 160px; align-items: flex-start; text-align: start; }
-  .study-only-desktop { display: none; }
-  .study-only-compact { display: inline; }
+  .study-steps { gap: 16px; }
   .study-pair--after { margin-top: 32px; }
   .study-figure--after-list { margin-top: 32px; }
   .study-split, .study-split--store, .study-split--marketing { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -885,6 +882,8 @@ html.js .theme-compare { cursor: ew-resize; touch-action: pan-y pinch-zoom; user
   .study-next__text { padding-inline: 24px; }
 }
 @media (max-width: 767px) {
+  .study-steps { flex-wrap: wrap; gap: 16px 24px; }
+  .study-steps li { flex: 0 0 160px; align-items: flex-start; text-align: start; }
   .study-group__captions--center { margin-inline: 0; }
 }
 
@@ -1581,7 +1580,6 @@ html.js .theme-compare { cursor: ew-resize; touch-action: pan-y pinch-zoom; user
 :root:lang(ar) :is(.study-hero__subtitle, .study-overview__title, .study-quote blockquote p, .study-cta h2) { line-height: 1.4; }
 :root:lang(ar) :is(.study-overview__body h3, .fact--md .fact__value, .study-outcome h3) { line-height: 1.5; }
 :root:lang(ar) :is(.study-hero__lead, .study-head__lead, .study-overview__body p, .study-outcome p, .fact__text, .study-figure figcaption) { line-height: 1.7; }
-[dir="rtl"] .study-steps { flex-direction: row; }
 /* AR small labels in case studies: Figma Noto 12/165% (not the homepage 14px label size). */
 :root:lang(ar) :is(.study-hero__eyebrow, .study-glance__label, .study-head .eyebrow, .study-overview__head .eyebrow, .fact__label, .study-outcome h3, .study-next__eyebrow) { font-size: 0.75rem; line-height: 1.65; }
 :root:lang(ar) .study-hero__facts dd { line-height: 1.65; }
