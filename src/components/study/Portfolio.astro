@@ -3,6 +3,7 @@
 import Layout from "../../layouts/Layout.astro";
 import StudyHead from "./StudyHead.astro";
 import StudyMedia from "./StudyMedia.astro";
+import ThemeCompare from "./ThemeCompare.astro";
 import StudyCta from "./StudyCta.astro";
 import StudyNext from "./StudyNext.astro";
 import { type Lang, homePath, ui, workPath } from "../../i18n/ui";
@@ -47,6 +48,8 @@ const en = {
     eyebrow: "03 — THEMES",
     title: "Light or dark, to match the visitor’s device",
     lead: "The site follows the device setting automatically. Every color in the design has two values, so the whole page switches with no extra button.",
+    compare: "Compare dark and light",
+    compareValue: "{n}% dark",
   },
   decision: {
     eyebrow: "04 — KEY DECISION",
@@ -77,7 +80,7 @@ const en = {
     "04-design": "The homepage designed in Figma, mobile and desktop frames side by side",
     "05-build": "The HTML structure of the page: main, then the work, process and about sections",
     "06-publish": "The published homepage with a check mark above it",
-    "07-light-dark": "One homepage split in two halves, dark and light",
+    "07-light-dark": "The same homepage in dark and light, side by side",
     "08-arabic": "The Arabic homepage, laid out right to left",
     "09-english": "The English homepage, laid out left to right",
   } as Record<string, string>,
@@ -116,6 +119,8 @@ const arCopy: typeof en = {
     eyebrow: "03 — المظهر",
     title: "فاتح أو داكن، حسب جهاز الزائر",
     lead: "يتبع الموقع إعداد الجهاز تلقائياً. كل لون في التصميم له قيمتان، فتتبدّل الصفحة كلها بلا زر إضافي.",
+    compare: "قارن بين الداكن والفاتح",
+    compareValue: "{n}% داكن",
   },
   decision: {
     eyebrow: "04 — قرار مهم",
@@ -146,7 +151,7 @@ const arCopy: typeof en = {
     "04-design": "تصميم الصفحة الرئيسية على Figma، إطار الموبايل وإطار الكمبيوتر جنباً إلى جنب",
     "05-build": "بنية الصفحة في HTML: المحتوى الرئيسي، ثم أقسام الأعمال والمنهجية والنبذة",
     "06-publish": "الصفحة الرئيسية بعد نشرها، وفوقها علامة صح",
-    "07-light-dark": "صفحة رئيسية واحدة مقسومة نصفين، داكن وفاتح",
+    "07-light-dark": "الصفحة الرئيسية نفسها بالوضعين الداكن والفاتح، جنباً إلى جنب",
     "08-arabic": "الصفحة الرئيسية بالعربية، من اليمين إلى اليسار",
     "09-english": "الصفحة الرئيسية بالإنجليزية، من اليسار إلى اليمين",
   },
@@ -268,7 +273,7 @@ const jsonLd = [
   <section class="study-section" aria-labelledby="themes-title">
     <div class="container">
       <StudyHead eyebrow={c.themes.eyebrow} line1={c.themes.title} lead={c.themes.lead} id="themes-title" />
-      <StudyMedia {...m("07-light-dark")} />
+      <ThemeCompare {...m("07-light-dark")} label={c.themes.compare} valueText={c.themes.compareValue} />
     </div>
   </section>
 

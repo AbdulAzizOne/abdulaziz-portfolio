@@ -1,0 +1,40 @@
+---
+/* The same homepage in dark (left) and light (right) with a gold handle to
+   drag between them (Figma: this-website/case-study-media/07-light-dark).
+   Works by mouse, touch and arrow keys (main.js). Without JavaScript it stays
+   the static 50/50 split from the design. The sides are physical, so dark is
+   on the left in Arabic too. */
+interface Props {
+  /** 1x sizes [width, height] per breakpoint. */
+  desktop: [number, number];
+  tablet: [number, number];
+  mobile: [number, number];
+  alt: string;
+  /** Accessible name of the handle. */
+  label: string;
+  /** Spoken value, with {n} for the dark share in percent. */
+  valueText: string;
+  /** Use the Arabic (-rtl) screens. */
+  rtl?: boolean;
+}
+const { desktop, tablet, mobile, alt, label, valueText, rtl = false } = Astro.props;
+const f = (theme: string, bp: string) =>
+  `/assets/case-study/portfolio/07-theme-${theme}-${bp}${rtl ? "-rtl" : ""}.webp`;
+const layers = [
+  { theme: "light", alt },
+  { theme: "dark", alt: "" },
+];
+---
+<div class="theme-compare" data-theme-compare>
+  {layers.map((layer) => (
+    <picture class={`theme-compare__${layer.theme}`}>
+      <source media="(min-width: 1024px)" srcset={`${f(layer.theme, "desktop")} 2x`} width={desktop[0]} height={desktop[1]}>
+      <source media="(min-width: 768px)" srcset={`${f(layer.theme, "tablet")} 2x`} width={tablet[0]} height={tablet[1]}>
+      <img src={f(layer.theme, "mobile")} srcset={`${f(layer.theme, "mobile")} 3x`} width={mobile[0]} height={mobile[1]} loading="lazy" decoding="async" draggable="false" alt={layer.alt}>
+    </picture>
+  ))}
+  <span class="theme-compare__line" aria-hidden="true"></span>
+  <span class="theme-compare__handle" data-label={label} data-value-text={valueText}>
+    <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 17-5 5 5 5"/><path d="m29 17 5 5-5 5"/></svg>
+  </span>
+</div>
