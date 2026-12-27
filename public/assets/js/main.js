@@ -163,6 +163,114 @@
     });
   });
 
+  // Dark / light comparison: drag anywhere on the image (mouse or touch), tap,
+  // or use the arrow keys on the handle. Nudges once when first seen.
+  document.querySelectorAll("[data-theme-compare]").forEach((box) => {
+    const handle = box.querySelector(".theme-compare__handle");
+    if (!handle) return;
+    let pos = 50;
+    let hint = 0;
+    let hinted = false;
+    let drag = null;
+
+    const set = (value) => {
+      pos = Math.min(100, Math.max(0, value));
+      box.style.setProperty("--pos", `${pos}%`);
+      const n = String(Math.round(pos));
+      handle.setAttribute("aria-valuenow", n);
+      handle.setAttribute("aria-valuetext", handle.dataset.valueText.replace("{n}", n));
+    };
+    const stopHint = () => {
+      hinted = true;
+      cancelAnimationFrame(hint);
+    };
+
+    handle.tabIndex = 0;
+    handle.setAttribute("role", "slider");
+    handle.setAttribute("aria-label", handle.dataset.label);
+    handle.setAttribute("aria-orientation", "horizontal");
+    handle.setAttribute("aria-valuemin", "0");
+    handle.setAttribute("aria-valuemax", "100");
+    set(pos);
+
+    const follow = (event) => {
+      const rect = box.getBoundingClientRect();
+      set(((event.clientX - drag.offset - rect.left) / rect.width) * 100);
+    };
+
+    box.addEventListener("pointerdown", (event) => {
+      if (drag || !event.isPrimary || event.button !== 0) return;
+      stopHint();
+      const rect = box.getBoundingClientRect();
+      const onHandle = handle.contains(event.target);
+      drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        // Grabbing the handle off-centre must not make it jump.
+        offset: onHandle ? event.clientX - (rect.left + (rect.width * pos) / 100) : 0,
+        onHandle,
+        // A finger may be starting a page scroll, so wait for a sideways move.
+        active: event.pointerType === "mouse",
+      };
+      box.setPointerCapture(event.pointerId);
+      if (drag.active) follow(event);
+    });
+    box.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.active && Math.abs(event.clientX - drag.x) < 4) return;
+      drag.active = true;
+      follow(event);
+    });
+    box.addEventListener("pointerup", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.active && !drag.onHandle) follow(event);
+      drag = null;
+    });
+    box.addEventListener("pointercancel", (event) => {
+      if (drag && event.pointerId === drag.id) drag = null;
+    });
+
+    handle.addEventListener("keydown", (event) => {
+      const step = event.shiftKey ? 10 : 5;
+      const next = {
+        ArrowLeft: pos - step,
+        ArrowDown: pos - step,
+        ArrowRight: pos + step,
+        ArrowUp: pos + step,
+        PageDown: pos - 10,
+        PageUp: pos + 10,
+        Home: 0,
+        End: 100,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      stopHint();
+      set(next);
+    });
+
+    if (motionQuery.matches || !("IntersectionObserver" in window)) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        if (hinted) return;
+        const duration = 1800;
+        let start;
+        const frame = (now) => {
+          start ??= now;
+          const t = Math.min(1, (now - start) / duration);
+          // One soft sway, left then right, fading back to the middle.
+          set(50 - 9 * Math.sin(t * 2 * Math.PI) * (1 - t * 0.4));
+          if (t < 1) hint = requestAnimationFrame(frame);
+          else set(50);
+        };
+        hint = requestAnimationFrame(frame);
+      },
+      { threshold: 0.6 }
+    );
+    seen.observe(box);
+  });
+
   // Reveal on scroll
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = document.querySelectorAll(".reveal");
