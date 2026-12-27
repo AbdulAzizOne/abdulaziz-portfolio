@@ -882,8 +882,7 @@ html.js .theme-compare { cursor: ew-resize; touch-action: pan-y pinch-zoom; user
   .study-next__text { padding-inline: 24px; }
 }
 @media (max-width: 767px) {
-  .study-steps { flex-wrap: wrap; gap: 16px 24px; }
-  .study-steps li { flex: 0 0 160px; align-items: flex-start; text-align: start; }
+  .study-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study-group__captions--center { margin-inline: 0; }
 }
 
